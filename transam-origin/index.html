@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The origin of my obsession with the TransAm</title>
+<meta name="description" content="Shaun Ivory on how a $10 Schwinn, a San Diego flophouse and a friend called Tree God led, decades later, to a bicycle ride across America.">
+<meta name="author" content="Shaun Ivory">
+<meta property="og:title" content="The origin of my obsession with the TransAm">
+<meta property="og:type" content="article">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='1' y='5' width='30' height='22' rx='4' fill='%230E6B45'/%3E%3Crect x='3' y='7' width='26' height='18' rx='3' fill='none' stroke='white' stroke-width='1.5'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Overpass";src:url(fonts/overpass-latin-700-normal.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Overpass";src:url(fonts/overpass-latin-800-normal.woff2) format("woff2");font-weight:800;font-style:normal;font-display:swap}
+@font-face{font-family:"Literata";src:url(fonts/literata-latin-400-normal.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Literata";src:url(fonts/literata-latin-400-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+
+:root{
+  --paper:#F3F5F2;
+  --ink:#1B2420;
+  --muted:#59645E;
+  --sign:#0E6B45;
+  --sign-deep:#0A5536;
+  --route:#A9BDB2;
+  --white:#FFFFFF;
+  --measure:36rem;
+  --gutter:3rem;
+  --display:"Overpass","Highway Gothic","Arial Narrow",system-ui,sans-serif;
+  --text:"Literata",Georgia,"Times New Roman",serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--text);
+  font-size:1.125rem;line-height:1.72;font-kerning:normal;font-variant-ligatures:common-ligatures}
+a{color:var(--sign)}
+a:focus-visible{outline:3px solid var(--sign);outline-offset:3px;border-radius:2px}
+
+.wrap{max-width:calc(var(--measure) + var(--gutter));margin:0 auto;padding:0 1.25rem}
+
+/* ---- hero: a guide sign ---- */
+header{padding:clamp(2.5rem,8vw,5.5rem) 0 2rem}
+.sign{background:var(--sign);color:var(--white);border-radius:14px;padding:6px;
+  box-shadow:0 1px 0 var(--sign-deep)}
+.sign-inner{border:2.5px solid var(--white);border-radius:10px;
+  padding:clamp(1.4rem,5vw,2.6rem) clamp(1.25rem,5vw,2.75rem) clamp(1.3rem,4.5vw,2.3rem)}
+.sign h1{margin:0;font-family:var(--display);font-weight:800;
+  font-size:clamp(2.1rem,7.2vw,3.6rem);line-height:1.04;letter-spacing:-.01em;text-wrap:balance}
+.byline{margin:1.25rem 0 0;font-family:var(--display);font-weight:700;color:var(--muted);
+  font-size:1rem;line-height:1.5}
+.byline span{display:block;font-weight:700;color:var(--ink);font-size:1.15rem}
+
+/* ---- contents: the route ahead ---- */
+nav.route{margin:2.5rem 0 0}
+nav.route h2{font-family:var(--display);font-weight:700;font-size:1rem;color:var(--muted);margin:0 0 .75rem}
+nav.route ol{list-style:none;margin:0;padding:0 0 0 1.6rem;position:relative}
+nav.route ol::before{content:"";position:absolute;left:.4rem;top:.9rem;bottom:.9rem;
+  border-left:2px dashed var(--route)}
+nav.route li{position:relative}
+nav.route li::before{content:"";position:absolute;left:-1.6rem;top:.72rem;width:.85rem;height:.85rem;
+  border-radius:50%;background:var(--paper);border:2.5px solid var(--sign);box-sizing:border-box}
+nav.route li:last-child::before{background:var(--sign)}
+nav.route a{display:block;padding:.3rem 0;text-decoration:none;color:var(--ink);line-height:1.35}
+nav.route a:hover .toc-title{text-decoration:underline;text-decoration-color:var(--route);text-underline-offset:3px}
+.toc-label{font-family:var(--display);font-weight:700;color:var(--sign);margin-right:.6rem;white-space:nowrap}
+.toc-title{font-family:var(--text)}
+
+/* ---- the story, strung along a route line ---- */
+main{position:relative;padding:1rem 0 1rem var(--gutter)}
+main::before{content:"";position:absolute;left:.85rem;top:3.4rem;bottom:0;border-left:2px dashed var(--route)}
+.stop{position:relative;padding-top:3rem}
+.stop h2{margin:0 0 1.4rem;font-family:var(--display);line-height:1.12}
+.stop h2::before{content:"";position:absolute;left:calc(-1 * var(--gutter) + .85rem - .55rem + 1px);top:3.45rem;
+  width:1.1rem;height:1.1rem;border-radius:50%;background:var(--paper);border:3px solid var(--sign);box-sizing:border-box}
+.stop.last h2::before{background:var(--sign)}
+.plate{display:inline-block;background:var(--sign);color:var(--white);font-weight:700;font-size:1rem;
+  line-height:1;padding:.5rem .75rem .38rem;border-radius:6px;
+  box-shadow:inset 0 0 0 2px var(--sign),inset 0 0 0 3.5px var(--white)}
+.title{display:block;margin-top:.7rem;font-weight:800;font-size:clamp(1.55rem,4.6vw,2.1rem);
+  letter-spacing:-.005em;text-wrap:balance}
+p{margin:0 0 1.15em;hanging-punctuation:first}
+blockquote{margin:1.6em 0;padding:.1em 0 .1em 1.2rem;border-left:4px solid var(--sign);font-style:italic}
+blockquote p{margin:0}
+
+figure{margin:2rem 0 2.2rem}
+figure img{display:block;width:100%;height:auto;border-radius:3px;background:#DDE3DF}
+figure.tall{max-width:min(100%,27rem)}
+figcaption{margin-top:.6rem;font-style:italic;font-size:.94rem;line-height:1.5;color:var(--muted)}
+
+footer{margin:3rem 0 4rem;padding-top:1.5rem;border-top:2px solid var(--route);
+  font-family:var(--display);font-weight:700;font-size:1rem;line-height:1.55;color:var(--muted)}
+footer p{margin:0 0 .4rem}
+
+@media (max-width:560px){
+  :root{--gutter:2.1rem}
+  body{font-size:1.0625rem;line-height:1.68}
+  main::before{left:.55rem}
+  .stop h2::before{left:calc(-1 * var(--gutter) + .55rem - .55rem + 1px)}
+}
+@media print{
+  main::before,.stop h2::before,nav.route{display:none}
+  main{padding-left:0}
+  body{background:#fff}
+  .sign{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="sign"><div class="sign-inner"><h1>The origin of my obsession with the TransAm</h1></div></div>
+  <p class="byline"><span>Shaun Ivory</span>Written in May 2019</p>
+  <nav class="route" aria-labelledby="toc-heading">
+    <h2 id="toc-heading">Contents</h2>
+    <ol>
+<li><a href="#intro"><span class="toc-label">Introduction</span></a></li>
+<li><a href="#part-1"><span class="toc-label">Part 1</span><span class="toc-title">Leaving the Mountains</span></a></li>
+<li><a href="#part-2"><span class="toc-label">Part 2</span><span class="toc-title">Tight Quarters</span></a></li>
+<li><a href="#part-3"><span class="toc-label">Part 3</span><span class="toc-title">A Hero Appears</span></a></li>
+<li><a href="#part-4"><span class="toc-label">Part 4</span><span class="toc-title">I Can Go Anywhere!</span></a></li>
+<li><a href="#part-5"><span class="toc-label">Part 5</span><span class="toc-title">Wait, You Can Ride Your Bicycle Across the Country???</span></a></li>
+<li><a href="#part-6"><span class="toc-label">Part 6</span><span class="toc-title">A Dream Deferred</span></a></li>
+<li><a href="#part-7"><span class="toc-label">Part 7</span><span class="toc-title">A Dream Rekindled</span></a></li>
+    </ol>
+  </nav>
+</header>
+
+<main>
+<section id="intro" class="stop">
+<h2><span class="plate">Introduction</span></h2>
+<p>I've dreamed of this journey since 1981. It's rooted in an obsession with freedom and self-reliance, and, of course, it is a full-fledged mid-life crisis, but that isn't the full story.</p>
+<p>It's hard to know where to start the story.</p>
+<p>I could have started it when I got my first bicycle, a 1967 Murray Wildcat with a banana seat and coaster brake that was awesome for skidding sideways.</p>
+<figure><img src="images/murraywildcat.jpg" width="1444" height="963" alt="1960s Murray Wildcat bicycle. Mine was brown." loading="lazy" decoding="async"><figcaption>1960s Murray Wildcat bicycle. Mine was brown.</figcaption></figure>
+<p>I could have started it when I got my second bicycle. The 10-speed craze was in full swing in the early 1970s, and since we lived a few miles from town, I desperately wanted a 10-speed. But we were also poor: My mom was a single parent raising three kids with part-time jobs and public assistance, so a new bicycle seemed unattainable. But when my grandfather died, she inherited a little money, and bought me a brand-new Hiawatha 10-speed from the local Gambles hardware store.</p>
+<figure><img src="images/hiawatha.jpg" width="1333" height="1000" alt="1970s Hiawatha Brand Bicycle. This was the store brand for Gambles&#x27; hardware stores. Mine was white." loading="lazy" decoding="async"><figcaption>1970s Hiawatha Brand Bicycle. This was the store brand for Gambles' hardware stores. Mine was white.</figcaption></figure>
+<p>However, I decided to start the story later, when, as a young adult, I really discovered cycling and it became central to my life.</p>
+</section>
+
+<section id="part-1" class="stop">
+<h2><span class="plate">Part 1</span><span class="title">Leaving the Mountains</span></h2>
+<p>I started living with my dad in the mid-70s. We lived in Georgetown, Colorado, a small Victorian tourist town on Interstate 70 about 45 miles from Denver. My dad was an outrageously intelligent alcoholic sort-of-a-hippie chef who kept the beer flowing by working in virtually every restaurant in town at one time or another. Soon after I came to live with him, he permanently lost his drivers license after his fifth or sixth DUI, so I was no stranger to slower forms of transportation, like hitchhiking, walking or riding a bicycle.</p>
+<p>By 1980, when I was 18 years old, my best friend was David Lewis. Aside from work, we spent most of our time listening to rock-n-roll and doing foolish things that I won't get into right now, although some of them are now legal, at least in Colorado!</p>
+<p>David's dad, Merritt, was a master carpenter and contractor who'd built his own beautiful home in Georgetown. When he retired, he decided he wanted to sail around on the world on a custom sailboat, so he divorced his wife, and bought one. I am not sure why he had to divorce his wife, but this is a story about my midlife crisis, not Merritt's!</p>
+<p>Sadly, the boat builder went bankrupt before his sailboat was finished, so, instead of a boat, he got a fiberglass hull and lots of raw materials dumped into his yard at 8,500 feet above sea level and 1000 miles from the ocean. Being a skilled carpenter, he dauntlessly worked on it himself, and eventually his project reached the point where it was ready to be moved closer to the water.</p>
+<p>My dear friend David and I were not very ambitious. Neither of us had any grand life plans. David was always looking for a way to make lots of money without working too hard, and I was content to follow in my dad's footsteps and work in the restaurant business.</p>
+<p>Merritt thought getting Dave out of Georgetown, putting him to work finishing the boat, and ultimately sailing around the world with him, might help David get his act together. Out of the blue, Merritt asked me if I'd be interested in joining them, because he thought I was more mature and serious than David was.</p>
+<p>I don't remember agonizing over this decision. We had nothing to lose and we both decided to go. We sold most of our stuff and rented a U-Haul trailer.</p>
+<p>The night before we left Colorado, we borrowed David's dad's girlfriend's daughter's car for one last-minute trip from Denver to Georgetown. A mile east of the Evergreen exit from I-70, David fell asleep at the wheel, we crashed, the car flipped and was completely "totaled."</p>
+<p>Merritt insisted that we replace her car. Perhaps insurance wasn't a thing back then (kidding!)? In order to buy her a replacement car, David and I were forced to relinquish most of our savings and sell David's car.</p>
+<figure class="tall"><img src="images/davein2014.jpg" width="1000" height="1405" alt="David Lewis, in 2014." loading="lazy" decoding="async"><figcaption>David Lewis, in 2014.</figcaption></figure>
+</section>
+
+<section id="part-2" class="stop">
+<h2><span class="plate">Part 2</span><span class="title">Tight Quarters</span></h2>
+<p>We arrived in San Diego with no car and very little money. Our plan was to get jobs and stay at David's dad's girlfriend's condo in Normal Heights until we could save enough money to rent an apartment. In San Diego, getting jobs without a car, at least in 1980, proved an acute challenge. I landed a minimum wage job working the graveyard shift in a convenience store (Hoagie's Corner). David got a minimum wage job working at Burger King. Minimum wage in 1980 was $3.10. I looked it up. It would take months to save enough money to rent an apartment if we were careful, and I suspect we weren't very careful.</p>
+<p>Not surprisingly, David's dad's girlfriend quickly decided she'd had enough of two young bums living in her condo. One day, David's dad announced he'd found us a place to live. He loaded us, and a few of our belongings, into his car, and drove us to downtown San Diego.</p>
+<p>He was tight-lipped on the nature of his plan, and a sense of foreboding grew as we neared the city center. In 1980, downtown San Diego was simply not the shiny tourist destination it is now. During the day, the sidewalks were full of people who worked in the city. But at night, it was full of US Navy sailors (often drunk), homeless people, drug addicts, prostitutes and the occasional policeman. Dimly lit tattoo parlors, pawnshops, topless bars, adult bookstores and peepshows could be found on almost every street.</p>
+<p>We stopped in front of a dilapidated hotel by the name of The Hotel Lamont. David's dad explained that he'd paid two weeks' rent. Rent was $75 a week, payable in advance. If you were even a day late, they simply put your stuff in the lobby and changed the lock on the door.</p>
+<p>There was an old man at the front desk, and he gave us the keys to our room. We walked through the dark halls on creaky floors to a room on the third floor. The room had a saggy bed and a stained sink. The floor's once-red carpet was filthy and threadbare, and the fibers were cemented together in layers of black grime in the center of the room. Once a week, someone would exchange our bedding and towels for clean, but permanently stained, faded and well-worn linens.</p>
+<p>Dave and I settled into a routine over the next few weeks. There was only one small bed, so we took turns sleeping on the filthy and hard floor. Our neighbors were drug addicts, recent ex-convicts, prostitutes, critically mentally-ill people on disability insurance, and momentarily sheltered homeless.</p>
+<p>There was a sign in the lobby that said prostitution would not be tolerated. We learned that this meant nothing on our first night, when we discovered both our neighbors were prostitutes, and presumably bribed the clerk to let them bring clients to their rooms. Later, I got to know a few of these women, and they were just people, admittedly with sad stories, which came as a surprise to a small-town kid whose understanding of urban life came largely from TV shows.</p>
+<p>There was one communal bathroom shared by most of the residents on the floor, and it was as bad as you can imagine. We often found used needles, bloody bandages and discarded clothing laying around.</p>
+<p>A few weeks into this, a friend of Dave's showed up in San Diego. After hanging around for a couple days, he invited us to join him on a journey to Lake Tahoe, where he promised we'd find good jobs and cheap housing. I wanted to stay in San Diego, and, after discussing it, Dave and I agreed we'd stick around.</p>
+<p>But one night, while I was sleeping, David just disappeared.</p>
+<p>This left me in a tough situation. Working full-time at minimum wage, my paycheck covered rent for the room, but there was almost nothing left over. The bus cost 35 cents each way, and some days I couldn't even scrape together bus fare and had to walk the five miles to or from work.</p>
+<p>Back then, downtown San Diego was a seedy no-man's land after dark, but I think my innocence acted like a shield, and nothing terrible ever happened to me. I don't remember being particularly scared, and I talked to everyone.</p>
+<figure><img src="images/goldenwesthotel.jpg" width="1444" height="822" alt="Golden West Hotel. One of the few surviving SRO hotels in downtown San Diego. This one was considerably nicer than the Hotel Lamont, which might be why I can&#x27;t find any pictures of it ANYWHERE!" loading="lazy" decoding="async"><figcaption>Golden West Hotel. One of the few surviving SRO hotels in downtown San Diego. This one was considerably nicer than the Hotel Lamont, which might be why I can't find any pictures of it ANYWHERE!</figcaption></figure>
+</section>
+
+<section id="part-3" class="stop">
+<h2><span class="plate">Part 3</span><span class="title">A Hero Appears</span></h2>
+<p>Things were looking grim, but one day a guardian angel showed up in the form of Tree, God of All. As you probably guessed, Tree, God of All (usually shortened to "Tree God," or "Tree") wasn't his real name. His real name was Robert McKirdie, but nobody called him that. In fact, I don't think very many people even knew that was his name. I knew Tree God from Georgetown, CO. He was at least 10 or 15 years older than I was, but we were friendly. His murky history included a stint as a railroad worker on the Rock Island Railroad, but I never knew much about his past.</p>
+<p>Tree God showed up in San Diego, living in his van. This aging vehicle only had one seat (the driver's seat), but he'd put a swiveling office chair, with plush upholstery, in the passenger's spot. In the passenger's seat, you had to brace yourself when he accelerated or braked, because the chair would roll around on the shag carpet that covered the floor.</p>
+<p>He appeared to be on an aimless vacation, and he brought me along for his adventures to places like Mission Beach and Balboa Park, which provided much-welcomed distraction from my meager existence.</p>
+<p>After a few weeks, Tree decided to stay in San Diego. He got a job as a truck driver for Atlas Hotels, at the bakery in the Town and Country Hotel, which was the largest hotel in San Diego at the time, and its main convention center.</p>
+<p>Since I'd grown up working in restaurants, Tree urged me to apply for a job there as well, and he gave me a ride to their employment office. I got the job! Now I was now making $5.00 an hour working as a dinner cook at Crystal T's Emporium at the Town and Country Hotel.</p>
+<figure class="tall"><img src="images/crystalts.jpg" width="991" height="1444" alt="Matchbook from Crystal T&#x27;s Emporium" loading="lazy" decoding="async"><figcaption>Matchbook from Crystal T's Emporium</figcaption></figure>
+<p>Tree was working the early morning shift. He got off work by 2:00 or 3:00 pm, and I had to be at work around 4:00 pm. For a couple weeks, every day he'd drive to the Hotel Lamont and pick me up, then take me to work, and pick me up after work. He was still living in his van, and it didn't matter much where he parked it, but driving me to and from work was becoming a burden, so Tree suggested I get a bicycle.</p>
+<p>We cracked open the want ads in the San Diego Union (remember want ads?) and found an early 70s Schwinn 10-speed for $10, way out in Lemon Grove. We drove there immediately and bought the bike on the spot. The tires were flat, and there was visible rust everywhere.</p>
+<p>Tree had a tool chest full of random tools, and some grease, so I carried the bike up to my room and disassembled it as completely as I could. I didn't have any special bike tools (chain whip, cone wrenches, freewheel tool, etc.) and I remember using a pipe wrench to remove the headset and bottom bracket.</p>
+<p>When I got everything apart, the bearings and races were rusty and pitted. All the bearing cages had almost completely disintegrated. I cleaned everything with steel wool and gradually put everything back together. I didn't have enough bearings, because I didn't have the bearing cages anymore, but I just did the best I could, and slathered grease on it all. After a few days of work, everything that was supposed to move moved (more or less), and everything that wasn't supposed to move didn't move, so I started riding it.</p>
+<p>And it changed my life.</p>
+<figure class="tall"><img src="images/myschwinn.jpg" width="1000" height="1431" alt="Me and Justin Scott, but the reason this picture is here is that it is the only surviving picture of my Schwinn that I know of!" loading="lazy" decoding="async"><figcaption>Me and Justin Scott, but the reason this picture is here is that it is the only surviving picture of my Schwinn that I know of!</figcaption></figure>
+</section>
+
+<section id="part-4" class="stop">
+<h2><span class="plate">Part 4</span><span class="title">I Can Go Anywhere!</span></h2>
+<p>I was no longer dependent on Tree God for transportation. I didn't have to take the bus anywhere. I could go wherever I wanted to - under my own power. I bought a map of San Diego and studied it endlessly, looking for ways to get wherever I needed to go. There were almost no bike lanes or bike paths, so I looked for quiet streets. I found a route from my flophouse to the Town and Country Hotel that I can still navigate in my head as effortlessly as if I'd last ridden it three days ago. I went to all the beaches. I knew how to get to all the bike stores, like Zumwalt's in Hillcrest, which was the nearest bike store.</p>
+<p>Being a science buff, I often rode this steel beast to the Point Loma tidepools, and thought nothing about the climb back up. I didn't have a bike computer to tell me how many feet I'd climbed, or what the grade was - I just did what I had to do to get where I wanted to go.</p>
+<p>I obtained a rusty headlight and bottle dynamo. I don't have any idea where I got them. I remember the pinholes of rust showing through the chrome of the headlight, but mostly I remember that I could (sorta) see the road at night, which felt magical! Now I felt completely free in the big city.</p>
+<p>My bike had a rack on it, and I carried everything I needed. I couldn't afford panniers, but I stole a milk crate and tied it to the rack when I needed to carry things I couldn't strap directly to the rack. The sense of being completely self-reliant was intoxicating.</p>
+<p>Tree God and I decided to get an apartment together. We saved enough money for the first and last month's rent plus a damage deposit, and I moved out of the Hotel Lamont flophouse.</p>
+<p>By this time, my faithful Schwinn was nearing the end of its life.</p>
+<p>One dark night, I hit a curb head on, and went over the handlebars. Naturally, I didn't even own a helmet, but luckily, I was OK. However, the bike was not. The forks were bent so badly that the front tire was rubbing against the frame, and there was a dent in the rim. I removed the fork, and, placing the dropouts in one of the dumpster receptacles used to lift it, I used all my strength to bend them back until they were sort of straight. I used pliers to straighten the steel rim. It was still limping along, but it was time to look for a replacement.</p>
+<p>I found a used Centurion that looked like a real bicycle. It had a lugged and brazed frame, and, instead of a one-piece steel crank, it had cottered cranks, and, to me, it looked and felt like a racing machine.</p>
+<p>Tree and I lived on Texas Street, a few blocks north of Balboa Park, which had an asphalt velodrome that was open to the public. I had no idea what I was doing, but I started hanging out there and doing laps in the velodrome. Sometimes people would join me, and nobody ever made me feel like I didn't belong there.</p>
+<p>Ironically, living in an apartment was much cheaper than living in the Hotel Lamont, so I started saving money. I was planning to buy a car, but then something else happened that again changed the course of my life.</p>
+<p>One day, I bought a bicycling magazine at 7/11. I came across an article about Lon Haldeman, who was training for Great American Bike Race (now the Race Across America), to be held in 1982. In addition to my amazement at his endurance and commitment, I remember my awe when I realized you could ride a bicycle across the ENTIRE COUNTRY.</p>
+<p>The seed had been planted.</p>
+<figure><img src="images/texasstreetapartment.jpg" width="1444" height="809" alt="Texas Street apartment building. Our apartment was on the second floor, closest to the street." loading="lazy" decoding="async"><figcaption>Texas Street apartment building. Our apartment was on the second floor, closest to the street.</figcaption></figure>
+</section>
+
+<section id="part-5" class="stop">
+<h2><span class="plate">Part 5</span><span class="title">Wait, You Can Ride Your Bicycle Across the Country???</span></h2>
+<p>I don't remember how I found out about Bikecentennial, but I suspect it was a library book (then, as now, I loved libraries). As soon as I found out about it, an obsession with riding my bicycle across the country began to grow, and I nourished it by reading everything I could. I learned about touring bikes, how to carry things on a bicycle, how to find riding partners, and so on.</p>
+<p>If I was going to do this, I wanted to start off with the right bicycle, so I decided NOT to buy a car, but to dedicate myself to living car-free. I wanted to buy a Trek touring bike, so I went to the nearest Trek dealer (Adams Avenue Bicycles is still around!), and generally pestered the employees with questions. Eventually, I decided to buy the 1982 Trek 515. I had to put it on layaway, because I didn't have $450. Every payday, I'd dutifully come in and give them whatever I could spare. And then, a few weeks later, it was mine.</p>
+<p>The dream of riding across the country was now well-formed, and I read every story I could find about it. I started saving money and accumulating camping and touring gear, often from Army Surplus stores that were common back then.</p>
+<figure><img src="images/1982trek.jpg" width="1324" height="1000" alt="My beloved 1982 Trek 515." loading="lazy" decoding="async"><figcaption>My beloved 1982 Trek 515.</figcaption></figure>
+</section>
+
+<section id="part-6" class="stop">
+<h2><span class="plate">Part 6</span><span class="title">A Dream Deferred</span></h2>
+<p>But then, something happened to put my plans on hold: A friend in need reached out, and I abruptly decided I needed to move back to the Colorado mountains. This was a one-way trip. I used all my savings to ship my stuff back to Colorado, including my carefully-boxed Trek, and buy one-way plane fare to Denver. Within days of arriving, maybe within hours, I realized I'd made a huge mistake, but I felt trapped, and made the best of it.</p>
+<p>Over the next couple years, my cycling dreams began to slowly recede into the distance. I rode during the summer, and I still cherished my Trek 515, but I bought a car, became a construction laborer, then a carpenter. I moved to Breckenridge, took up skiing, and finally ended up living at the top of Peak 9 at the top of the Breckenridge ski area, for two years, living the life of a full-fledged ski bum. At the end of this, nursing knee injuries, I decided to come back to San Diego.</p>
+<p>When I got back to San Diego, I picked up where I had left off. I had sold my car (which wasn't working anyway), and I once again dedicated myself to living car-free.</p>
+<p>A couple years later, in early 1988, though, catastrophe struck: My beloved Trek was stolen from a bike rack in front of Seaport Village.</p>
+<p>I had locked it to a bike rack at the entrance to Seaport Village with a heavy-duty cable and padlock. When I came out after work, my bicycle was gone. The cable was on the ground, cut, with the padlock still holding the two ends together. There was a police station less than a block away (it's a Spaghetti Factory now). In shock, and fighting back tears, I walked over to report it. The policeman was sympathetic, but talked me out of filing a police report, because, in his words: "We won't recover it. It's probably already in Tijuana."</p>
+<p>I was crushed. Gradually, I grew resigned to riding the bus while I saved money to replace it.</p>
+<figure><img src="images/seaportvillage.jpg" width="1444" height="749" alt="Seaport Village, San Diego. The location of the bike rack from which my beloved Trek was stolen." loading="lazy" decoding="async"><figcaption>Seaport Village, San Diego. The location of the bike rack from which my beloved Trek was stolen.</figcaption></figure>
+<p>Later that year, though, life took yet a different path. I'd met my future wife in late 1987, just before New Year's Eve. We started dating in March 1988. Then we got married in March 1989. That summer, I began attending college, quickly discovered I had a talent and passion for computer programming, studied Computer Science for a few years, got a job as a programmer, and had two kids. Bicycling just wasn't on the list anymore.</p>
+<p>Occasionally, I had a wistful thought about bicycling or bike touring, but I didn't have any regrets. Bicycling had become a youthful memory.</p>
+</section>
+
+<section id="part-7" class="stop last">
+<h2><span class="plate">Part 7</span><span class="title">A Dream Rekindled</span></h2>
+<p>Until 2014, I'd owned a few department store bikes, mostly to ride with my kids. On July 4, 2014, I decided to go for a ride on one of them. I dug it out of the garage, put some WD-40 on the bone-dry chain (yes, I know it isn't a lubricant, but I didn't then!), put some air in the tires, and set off for a ride. I live at the top of a hill and rolling down that hill was awesome! I don't think I was wearing a helmet.</p>
+<p>Around a mile from home, as soon as I had to pedal in earnest, one of the pedals broke off - completely. The pedal spindle had snapped, level with the crank, and I didn't have a practical means to remove the broken spindle. Dejected, I walked home pushing the bike alongside me.</p>
+<p>When I walked in the door, I announced to my wife that I was going to go buy a bicycle. I waited a few seconds for her to lodge a protest against my impulsive behavior, but she didn't object, so I jumped in the car and drove to REI. Within 30 minutes, I had a brand-new REI Novara Forza hybrid.</p>
+<figure><img src="images/novara.jpg" width="1444" height="815" alt="2014 REI Novara bicycle" loading="lazy" decoding="async"><figcaption>2014 REI Novara bicycle</figcaption></figure>
+<p>I started riding every day. At first, I was barely able to ride five miles. Decades of a desk job, a sedentary lifestyle, video games and lack of exercise had left their mark. The first time I rode five miles, my legs were shaking as my quadriceps quivered uncontrollably, and I had to rest on the steps in my house for a few minutes.</p>
+<p>But I stuck with it and my fitness quickly improved. On August 2, 2014, I rode my bicycle to work for the first time since the 1980s. If you look that up, you'll see that August 2, 2014 was a Saturday. I wasn't sure I could make it up the hill to my office, so I thought it would be best to attempt it on the weekend. When I got to the top of the SR 520 hill, I could see my heart thumping in my chest through my shirt. I called my wife and told her I might be having a heart attack, and that I wasn't joking. Naturally, she wanted to know why I wasn't calling an ambulance. I decided to head to my office and rest before attempting the return trip. I sat at my desk for 30 minutes until my legs stopped feeling rubbery.</p>
+<p>For the next four years I rode to work virtually every day.</p>
+<p>On October 4, 2014, I rode my first "imperial century." And, in 2015, my first full year of cycling, I'd ridden 9,800 miles.</p>
+<p>By late August 2014 thanks to the Internet, I'd realized it was still possible for a middle-aged man to ride across the country, and I knew that's what I wanted to do. When I posted a picture on Facebook of my old Trek on August 30, 2014, I already knew I'd be making this journey, but I didn't know when. One of my oldest friends made this comment on that post:</p>
+<blockquote><p>"Walmart has them from about $80 to $150, it's not like you will be trekking across America any time soon I am sure. Just an old man's bike to get you around the park and back home. teehee."</p></blockquote>
+<p>I just laughed to myself.</p>
+<p>For the next couple years, I started where I'd left off in 1988. I quickly decided to replace my hybrid with a touring bike: A Surly Disc Trucker, and I rode thousands of miles on it, and gradually my secret plan to ride across the country became less secret.</p>
+<figure><img src="images/surly.jpg" width="1444" height="815" alt="My brand-new Surly Disc Trucker in 2014" loading="lazy" decoding="async"><figcaption>My brand-new Surly Disc Trucker in 2014</figcaption></figure>
+<p>The lure of this journey, for me, is doing it alone, and being completely self-contained. I love riding alone, I love exploring rural America, and I love meeting people.</p>
+<p>Eventually, the only obstacles were finding free time, and convincing my wife it was safe to do it alone.</p>
+<p>In September 2018, the first obstacle fell when I retired after 21 mostly wonderful years of as a Software Engineer at Microsoft.</p>
+<p>I was hoping to overcome the second obstacle and receive Susan's blessing to do it alone, but, instead of a blessing, she just stopped protesting as much, and I have taken some steps to help assure her I am safe, including carrying a Garmin InReach Explorer and using Strava's LiveTrack (when I have phone service) and always wearing a wristband with her phone number on it!</p>
+<figure><img src="images/wristband.jpg" width="1413" height="1000" alt="Safety first!" loading="lazy" decoding="async"><figcaption>Safety first!</figcaption></figure>
+<p>So, on May 15, I will climb aboard my fully-loaded Surly Disc Trucker and make the 26-mile trek from my home to the Seattle King Street Station for the 70-hour Amtrak ride to Washington, DC.</p>
+<figure><img src="images/n9vrso_bikeside.jpg" width="1444" height="964" alt="My rebuilt 2014 Surly Disc Trucker, fully loaded!" loading="lazy" decoding="async"><figcaption>My rebuilt 2014 Surly Disc Trucker, fully loaded!</figcaption></figure>
+<p>When I arrive in our capitol, I will ride ten miles to the home of a childhood friend, in Alexandria, VA. Although we keep in touch, we haven't seen each other for forty years. It will be good to catch up and renew our friendship.</p>
+<p>The next day, May 19, my journey will begin in earnest. This is a journey that really began in 1981, when I was living in a cockroach-infested hotel in downtown San Diego.</p>
+<p>Tree God, wherever you are, I love you.</p>
+<figure class="tall"><img src="images/40010024.jpg" width="1000" height="1057" alt="Tree God (aka, Bob McKirdie), in 2006." loading="lazy" decoding="async"><figcaption>Tree God (aka, Bob McKirdie), in 2006.</figcaption></figure>
+<p>I'll keep you all updated on this blog, so stay tuned</p>
+</section>
+</main>
+
+<footer>
+  <p>Originally published at <a href="https://shaunrideshis.bike/transam-2019/the-origin-of-my-obsession-with-the-transam-introduction/">shaunrideshis.bike</a>.</p>
+  <p>The rest of the TransAm 2019 journal is there too.</p>
+</footer>
+</div>
+</body>
+</html>
