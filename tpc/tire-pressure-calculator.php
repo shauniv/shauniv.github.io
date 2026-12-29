@@ -3,7 +3,7 @@
  * Plugin Name:  Rene Herse Tire Pressure Calculator
  * Plugin URI:   https://github.com/shauniv/TirePressureCalculator
  * Description:  Interactive tire pressure calculator for Rene Herse Cycles.
- * Version:      1.0.6
+ * Version:      1.1.0-dev
  * Author:       Rene Herse Cycles
  * License:      Proprietary
  * Text Domain:  tire-pressure-calculator
@@ -11,7 +11,7 @@
 
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-define( 'RHC_TPC_VERSION', '1.0.6' );
+define( 'RHC_TPC_VERSION', '1.1.0-dev' );
 define( 'RHC_TPC_PATH',    plugin_dir_path( __FILE__ ) );
 define( 'RHC_TPC_URL',     plugin_dir_url( __FILE__ ) );
 
@@ -24,14 +24,13 @@ define( 'RHC_TPC_TAB_LABELS', [
     'simple'       => 'Simple',
     'pro'          => 'Pro',
     'tire-finder'  => 'Tire Finder',
-    'width-finder' => 'How Wide Should I Run?',
     'clearance'    => 'Will It Fit?',
 ] );
 
 // Which shortcode renders which tabs, in display order.
 define( 'RHC_TPC_SHORTCODES', [
     'tire_pressure_calculator' => [ 'simple', 'pro' ],
-    'tire_finder'              => [ 'tire-finder', 'width-finder', 'clearance' ],
+    'tire_finder'              => [ 'tire-finder', 'clearance' ],
 ] );
 
 // ── Update checker ────────────────────────────────────────────────────────────
@@ -98,11 +97,11 @@ add_action( 'wp_enqueue_scripts', function () {
 
 // ── Shortcodes ────────────────────────────────────────────────────────────────
 // [tire_pressure_calculator] → Simple + Pro
-// [tire_finder]              → Tire Finder + How Wide Should I Run?
+// [tire_finder]              → Tire Finder + Will It Fit?
 //
 // Both render the same shell from the same partials; only the tab list differs.
 // The `tabs` attribute overrides the default set, e.g.
-//   [tire_finder tabs="width-finder"]
+//   [tire_finder tabs="clearance"]
 // which lets tabs be moved between pages from the editor, without a release.
 //
 function rhc_tpc_render( array $tabs ) {

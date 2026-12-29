@@ -24,7 +24,6 @@
 
 <div class="tab-nav">
   <button class="tab-btn active" onclick="rhcTpcSwitchTab('tire-finder', this)">Tire Finder</button>
-  <button class="tab-btn" onclick="rhcTpcSwitchTab('width-finder', this)">How Wide Should I Run?</button>
   <button class="tab-btn" onclick="rhcTpcSwitchTab('clearance', this)">Will It Fit?</button>
 </div>
 
@@ -61,9 +60,10 @@
   <div class="field">
     <label>Bike Weight</label>
     <div class="weight-input-wrap">
-      <input type="number" id="rhc-tf-bike" min="0" max="100" step="0.5" placeholder="Enter Value">
+      <input type="number" id="rhc-tf-bike" min="0" max="100" step="0.5" placeholder="Optional">
       <select class="field-unit-sel" id="rhc-tf-bike-unit"><option value="us">lb</option><option value="metric">kg</option></select>
     </div>
+    <div class="hint">Leave blank if you don't know it. We'll use 22 lb (10 kg).</div>
   </div>
 </div>
 
@@ -81,11 +81,11 @@
 <div class="field">
   <label>Rim Internal Width (mm) <i class="rhc-tip" tabindex="0">i<span class="rhc-tip-box">The <strong>internal width</strong> is the measurement inside the rim channel, from wall to wall — not the outer width of the rim. It is usually in your wheel's specs or stamped on the rim.<br><br>A wider rim spreads the tire: every millimeter above the width the tire was designed around adds about 0.3 mm to how wide it actually measures.</span></i></label>
   <input type="number" id="rhc-tf-rimw" min="10" max="45" step="0.5" placeholder="Optional">
-  <div class="hint">Leave blank if you don't know it.</div>
+  <div class="hint">Leave blank if you don't know it. We'll use 23 mm, the most common size on recent bikes.</div>
 </div>
 
 <div class="field">
-  <label>Rim Type <i class="rhc-tip" tabindex="0">i<span class="rhc-tip-box"><strong>Hooked</strong> rims have a small lip inside the rim channel that locks the tire bead in place — the traditional standard, found on most wheels.<br><br><strong>Hookless</strong> rims have a straight inner wall with no lip, common on modern tubeless-ready carbon wheels.<br><br>Why it matters: hookless rims have a maximum pressure that depends on the tire width, from 5 bar (72.5 psi) for 25–29 mm tires down to 2.5 bar (36 psi) for 55 mm and wider.</span></i></label>
+  <label>Rim Type <i class="rhc-tip" tabindex="0">i<span class="rhc-tip-box"><strong>Hooked</strong> rims have a small lip inside the rim channel that locks the tire bead in place — the traditional standard, found on most wheels.<br><br><strong>Hookless</strong> rims have a straight inner wall with no lip, common on modern tubeless-ready carbon wheels.<br><br>Why it matters: when tires are run tubeless, hookless rims have a maximum pressure that depends on the tire width, from 5 bar (72.5 psi) for 25–29 mm tires down to 2.5 bar (36 psi) for 55 mm and wider.</span></i></label>
   <select id="rhc-tf-rimtype">
     <option value="hooks">Hooked (Standard)</option>
     <option value="hookless">Hookless</option>
@@ -143,6 +143,7 @@
   </div>
   <div class="result-body">
     <div id="rhc-tf-weight-warning" class="weight-warning"></div>
+    <div class="tf-photo" id="rhc-tf-photo"></div>
     <div class="result-row">
       <span class="result-label">Recommended Tire</span>
       <span class="result-value" id="rhc-tf-out-tire">—</span>
@@ -182,100 +183,6 @@
   <ul>
     <li>The nominal width printed on a tire's sidewall may be slightly different from the actual width shown here.</li>
     <li>Rim compatibility changes as new rims reach the market — check the tire's product page for the rim widths it's currently approved for.</li>
-    <li>Recommendations provided may not be suitable for your equipment and riding conditions. Never exceed the maximum pressures of tires or rims (whichever is lowest). Your pump gauge may not be accurate. When in doubt, use a tire pressure that feels right and is safe. Improper inflation can result in equipment damage and/or injury.</li>
-  </ul>
-</div>
-  </div>
-</div>
-
-<div id="rhc-tab-width-finder" class="tab-panel">
-  <div class="panel-inner">
-<p style="font-size:14px; color:var(--rhc-ink-light); margin-bottom:12px; line-height:1.7;">
-  Tires are suspension. To enjoy the same ride and feel, a heavy rider/bike benefits from a wider tire than a lighter rider/bike. This is something to consider when you're shopping for a new bike, or when you're looking to replace the tires on your existing bike.
-</p>
-<p style="font-size:14px; color:var(--rhc-ink-light); margin-bottom:24px; line-height:1.7;">
-  Instead of starting with a tire size, tell us how you ride. Based on your input, we'll recommend a Rene Herse tire for your weight and riding style, then calculate your recommended pressure.
-</p>
-
-<div class="field">
-  <label>Units</label>
-  <div class="toggle-group">
-    <button class="toggle-btn active" id="rhc-wf-unit-us" onclick="rhcTpcSetUnit('wf','us')">U.S. (lb)</button>
-    <button class="toggle-btn" id="rhc-wf-unit-metric" onclick="rhcTpcSetUnit('wf','metric')">Metric (kg)</button>
-  </div>
-</div>
-
-<div class="weight-row">
-  <div class="field">
-    <label>Rider Weight</label>
-    <div class="weight-input-wrap">
-      <input type="number" id="rhc-wf-rider" min="0" max="500" step="0.5" placeholder="Enter Value">
-      <select class="field-unit-sel" id="rhc-wf-rider-unit"><option value="us">lb</option><option value="metric">kg</option></select>
-    </div>
-  </div>
-  <div class="field">
-    <label>Bike Weight</label>
-    <div class="weight-input-wrap">
-      <input type="number" id="rhc-wf-bike" min="0" max="100" step="0.5" placeholder="Enter Value">
-      <select class="field-unit-sel" id="rhc-wf-bike-unit"><option value="us">lb</option><option value="metric">kg</option></select>
-    </div>
-  </div>
-</div>
-
-<div class="field">
-  <label>Bike / Terrain</label>
-  <select id="rhc-wf-style">
-    <option value="road">Road (Smooth Pavement)</option>
-    <option value="allroad">All-Road (Bumpy Pavement, Some Gravel)</option>
-    <option value="gravel">Gravel or Mixed-Surface</option>
-    <option value="adventure">Adventure (Rough Gravel, Single-Track)</option>
-  </select>
-</div>
-
-<div class="field">
-  <label>Riding Style</label>
-  <select id="rhc-wf-ridingstyle">
-    <option value="smooth">I'm a smooth rider who picks the best lines.</option>
-    <option value="endurance">My tires need to handle whatever road or trail throws at them.</option>
-    <option value="endurance-plus">I'm racing in a peloton on ultra-rough terrain and want to avoid flats at all costs.</option>
-  </select>
-</div>
-
-<div id="rhc-wf-error" class="error-card"></div>
-<div id="rhc-wf-result" class="result-card">
-  <div class="result-header">
-    <span>Tire Recommendation</span>
-    <div class="result-unit-toggle">
-      <button class="result-unit-btn" id="rhc-wf-out-unit-us"     onclick="rhcTpcSetOutUnit('wf','us')">psi</button>
-      <button class="result-unit-btn" id="rhc-wf-out-unit-metric" onclick="rhcTpcSetOutUnit('wf','metric')">bar</button>
-    </div>
-  </div>
-  <div class="result-body">
-    <div id="rhc-wf-weight-warning" class="weight-warning"></div>
-    <div class="result-row">
-      <span class="result-label">Recommended Width</span>
-      <span class="result-value" id="rhc-wf-out-width">— <span class="unit">mm</span></span>
-    </div>
-    <div class="result-row">
-      <span class="result-label">Recommended Casing</span>
-      <span class="result-value" id="rhc-wf-out-casing">—</span>
-    </div>
-    <div class="result-row">
-      <span class="result-label">Recommended Tread</span>
-      <span class="result-value" id="rhc-wf-out-tread">—</span>
-    </div>
-    <div class="result-row">
-      <span class="result-label">Recommended Pressure</span>
-      <span class="result-value" id="rhc-wf-out-psi">—</span>
-    </div>
-    <div id="rhc-wf-result-note" class="result-note"></div>
-  </div>
-</div>
-
-<!-- Jan, 12 Oct: the same safety warning as the Tire Finder, since this tab
-     recommends a pressure too. -->
-<div class="rhc-disclaimers">
-  <ul>
     <li>Recommendations provided may not be suitable for your equipment and riding conditions. Never exceed the maximum pressures of tires or rims (whichever is lowest). Your pump gauge may not be accurate. When in doubt, use a tire pressure that feels right and is safe. Improper inflation can result in equipment damage and/or injury.</li>
   </ul>
 </div>

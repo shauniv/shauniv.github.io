@@ -29,9 +29,10 @@
   <div class="field">
     <label>Bike Weight</label>
     <div class="weight-input-wrap">
-      <input type="number" id="rhc-tf-bike" min="0" max="100" step="0.5" placeholder="Enter Value">
+      <input type="number" id="rhc-tf-bike" min="0" max="100" step="0.5" placeholder="Optional">
       <select class="field-unit-sel" id="rhc-tf-bike-unit"><option value="us">lb</option><option value="metric">kg</option></select>
     </div>
+    <div class="hint">Leave blank if you don't know it. We'll use 22 lb (10 kg).</div>
   </div>
 </div>
 
@@ -49,11 +50,11 @@
 <div class="field">
   <label>Rim Internal Width (mm) <i class="rhc-tip" tabindex="0">i<span class="rhc-tip-box">The <strong>internal width</strong> is the measurement inside the rim channel, from wall to wall — not the outer width of the rim. It is usually in your wheel's specs or stamped on the rim.<br><br>A wider rim spreads the tire: every millimeter above the width the tire was designed around adds about 0.3 mm to how wide it actually measures.</span></i></label>
   <input type="number" id="rhc-tf-rimw" min="10" max="45" step="0.5" placeholder="Optional">
-  <div class="hint">Leave blank if you don't know it.</div>
+  <div class="hint">Leave blank if you don't know it. We'll use 23 mm, the most common size on recent bikes.</div>
 </div>
 
 <div class="field">
-  <label>Rim Type <i class="rhc-tip" tabindex="0">i<span class="rhc-tip-box"><strong>Hooked</strong> rims have a small lip inside the rim channel that locks the tire bead in place — the traditional standard, found on most wheels.<br><br><strong>Hookless</strong> rims have a straight inner wall with no lip, common on modern tubeless-ready carbon wheels.<br><br>Why it matters: hookless rims have a maximum pressure that depends on the tire width, from 5 bar (72.5 psi) for 25–29 mm tires down to 2.5 bar (36 psi) for 55 mm and wider.</span></i></label>
+  <label>Rim Type <i class="rhc-tip" tabindex="0">i<span class="rhc-tip-box"><strong>Hooked</strong> rims have a small lip inside the rim channel that locks the tire bead in place — the traditional standard, found on most wheels.<br><br><strong>Hookless</strong> rims have a straight inner wall with no lip, common on modern tubeless-ready carbon wheels.<br><br>Why it matters: when tires are run tubeless, hookless rims have a maximum pressure that depends on the tire width, from 5 bar (72.5 psi) for 25–29 mm tires down to 2.5 bar (36 psi) for 55 mm and wider.</span></i></label>
   <select id="rhc-tf-rimtype">
     <option value="hooks">Hooked (Standard)</option>
     <option value="hookless">Hookless</option>
@@ -111,6 +112,7 @@
   </div>
   <div class="result-body">
     <div id="rhc-tf-weight-warning" class="weight-warning"></div>
+    <div class="tf-photo" id="rhc-tf-photo"></div>
     <div class="result-row">
       <span class="result-label">Recommended Tire</span>
       <span class="result-value" id="rhc-tf-out-tire">—</span>

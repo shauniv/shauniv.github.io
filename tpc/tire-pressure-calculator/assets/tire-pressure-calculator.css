@@ -377,9 +377,9 @@
   line-height: 1.5;
 }
 
-/* Inline action inside a result note — the width finder's handoff to the tire
-   finder. Styled as a link so it doesn't compete with the result values. */
-.rhc-tpc .result-note .link-btn {
+/* Inline action styled as a link so it doesn't compete with the result values:
+   "Return to original recommendation". */
+.rhc-tpc .tf-reset .link-btn {
   appearance: none;
   background: none;
   border: 0;
@@ -390,7 +390,7 @@
   text-underline-offset: 3px;
   cursor: pointer;
 }
-.rhc-tpc .result-note .link-btn:hover { color: #fff; }
+.rhc-tpc .tf-reset .link-btn:hover { color: #fff; }
 
 /* ── Go wider / Go narrower (inside result card) ── */
 .rhc-tpc .tf-steps {
@@ -420,6 +420,17 @@
   margin-top: 10px;
   font-size: 13px;
   color: rgba(245,242,237,0.65);
+}
+
+/* ── Tire photo (inside result card) ── */
+.rhc-tpc .tf-photo:empty { display: none; }
+.rhc-tpc .tf-photo { margin-bottom: 12px; text-align: center; }
+.rhc-tpc .tf-photo img {
+  display: inline-block;
+  max-width: 100%;
+  max-height: 260px;
+  height: auto;
+  border-radius: 4px;
 }
 
 /* ── Product links (inside result card) ── */
@@ -455,6 +466,7 @@
 
 /* ── Weight range warning (inside result card) ── */
 .rhc-tpc .result-card.out-of-range .result-row,
+.rhc-tpc .result-card.out-of-range .tf-photo,
 .rhc-tpc .result-card.out-of-range .tf-steps,
 .rhc-tpc .result-card.out-of-range .tf-reset,
 .rhc-tpc .result-card.out-of-range .result-note,

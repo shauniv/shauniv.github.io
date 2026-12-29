@@ -64,7 +64,7 @@ step("2", [plain("If the test site is a copy of the live site, the calculator is
                  "WordPress will say so: click "), ui("Replace current with uploaded"), plain(".")])
 step("3", [plain("Click "), ui("Activate Plugin"), plain(" if it isn\u2019t active already. It is listed "
                  "as "), ui("Rene Herse Tire Pressure Calculator"), plain(". It will show version "
-                 "1.0.6; that is expected for a test build.")], space_after=4)
+                 "1.1.0-dev; the -dev marks a test build.")], space_after=4)
 
 # ═════════════════════════════════════════════════════════════════════════════
 h2("2. Create the two pages")

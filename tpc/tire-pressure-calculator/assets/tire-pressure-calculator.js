@@ -21,53 +21,6 @@
   };
   var ANCHOR_WIDTHS = [25, 28, 32, 35, 38, 42, 48, 55, 58];
 
-  // Rene Herse available widths (for width finder output snapping)
-  var RH_WIDTHS     = [26, 28, 31, 35, 38, 43, 48, 55];
-  var RH_CALC_WIDTH = { 26:26, 28:28, 31:31, 35:35, 38:38, 43:43, 48:48, 55:55 };
-  var RH_DISPLAY    = { 26:'26', 28:'28', 31:'31–32', 35:'35', 38:'38', 43:'42–44', 48:'48', 55:'55' };
-
-  // Width finder multipliers
-  var WIDTH_FINDER_MULT = { road:12, allroad:18, gravel:25, adventure:36 };
-
-  // Width finder tread recommendations (keyed by style)
-  var WIDTH_FINDER_TREAD = {
-    road:      'Smooth All-Road',
-    // Two candidates, spanning where the tire finder's tread scale can land an
-    // All-Road bike once the gravel answer is applied. This tab has no gravel
-    // question, so it shows the pair rather than picking one. Both tabs can sit
-    // on one page, so they must not contradict each other.
-    allroad:   'Smooth All-Road or Semi-Slick',
-    gravel:    'Semi-Slick or Dual-Purpose Knobby',
-    adventure: 'Dual-Purpose Knobby',
-  };
-
-  // Width finder casing recommendations (keyed by riding style)
-  var WIDTH_FINDER_CASING = {
-    smooth:           'Extralight or Standard',
-    endurance:        'Endurance',
-    'endurance-plus': 'Endurance Plus',
-  };
-
-  // Refine the casing recommendation so we don't suggest casings that aren't
-  // offered in the recommended width (e.g. Endurance Plus in narrow tires).
-  // totalLb = rider + bike (system weight); riderLb = rider weight alone.
-  function widthFinderCasing(style, ridingStyle, totalLb, riderLb) {
-    // Heavy smooth riders on pavement: bump up from Extralight / Standard.
-    if (ridingStyle === 'smooth' && (style === 'road' || style === 'allroad') && riderLb > 250) {
-      return 'Standard or Endurance';
-    }
-
-    // Tougher casings (Endurance / Endurance Plus) aren't available in the narrow
-    // widths that lighter riders are recommended — downgrade based on system weight.
-    var tough = ridingStyle === 'endurance' || ridingStyle === 'endurance-plus';
-    if (style === 'road'      && tough)                          return totalLb < 160 ? 'Standard' : 'Endurance';
-    if (style === 'allroad'   && tough)                          return totalLb < 107 ? 'Standard' : 'Endurance';
-    if (style === 'gravel'    && ridingStyle === 'endurance-plus' && totalLb <  145) return 'Endurance';
-    if (style === 'adventure' && ridingStyle === 'endurance-plus' && totalLb <= 100) return 'Endurance';
-
-    return WIDTH_FINDER_CASING[ridingStyle] || WIDTH_FINDER_CASING.smooth;
-  }
-
   // ── Tire finder catalog ─────────────────────────────────────────────────────
   // ── BEGIN GENERATED CATALOG — do not edit by hand ──────────────────────
   // Generated from Tire Catalog.xlsx by tools/build-catalog.mjs. Jan maintains
@@ -85,189 +38,216 @@
       tubeless:false,  inProduction:true,   priority:1,
       maxPsi:100, maxPsiTubeless:null,
       link:'https://www.renehersecycles.com/shop/components/tires/narrower-45mm-tires/26x125-elk-pass/',
-      tubeLink:'https://www.renehersecycles.com/shop/components/tires/26-inch/rene-herse-tpu-tubes-650b-26inch/' },
+      tubeLink:'https://www.renehersecycles.com/shop/components/tires/26-inch/rene-herse-tpu-tubes-650b-26inch/',
+      photo:'' },
     { size:'26"',        model:'Naches Pass',      nominal:'1.8"',  nominal2:'42 mm',
       designRim:20, baseline:41,
       tread:'Smooth All-Road',     casings:['Extralight','Standard','Endurance'],
       tubeless:true,   inProduction:true,   priority:1,
       maxPsi:75, maxPsiTubeless:60,
       link:'https://www.renehersecycles.com/shop/components/tires/narrower-45mm-tires/26x18-naches-pass/',
-      tubeLink:'https://www.renehersecycles.com/shop/components/tires/26-inch/rene-herse-tpu-tubes-650b-26inch/' },
+      tubeLink:'https://www.renehersecycles.com/shop/components/tires/26-inch/rene-herse-tpu-tubes-650b-26inch/',
+      photo:'' },
     { size:'26"',        model:'Rat Trap Pass',    nominal:'2.3"',  nominal2:'54 mm',
       designRim:20, baseline:52,
       tread:'Smooth All-Road',     casings:['Extralight','Standard','Endurance'],
       tubeless:true,   inProduction:true,   priority:1,
       maxPsi:55, maxPsiTubeless:55,
       link:'https://www.renehersecycles.com/shop/components/tires/wider-45mm-tires/26x23-rat-trap-pass/',
-      tubeLink:'https://www.renehersecycles.com/shop/components/tires/26-inch/rene-herse-tpu-tubes-650b-26inch/' },
+      tubeLink:'https://www.renehersecycles.com/shop/components/tires/26-inch/rene-herse-tpu-tubes-650b-26inch/',
+      photo:'' },
     { size:'26"',        model:'Humptulips Ridge', nominal:'2.3"',  nominal2:'54 mm',
       designRim:20, baseline:52,
       tread:'Dual-Purpose Knobby', casings:['Extralight','Standard','Endurance','Endurance Plus'],
       tubeless:true,   inProduction:true,   priority:1,
       maxPsi:55, maxPsiTubeless:55,
       link:'https://www.renehersecycles.com/shop/components/tires/wider-45mm-tires/26-x-2-3-humptulips-ridge-tc-tire/',
-      tubeLink:'https://www.renehersecycles.com/shop/components/tires/26-inch/rene-herse-tpu-tubes-650b-26inch/' },
+      tubeLink:'https://www.renehersecycles.com/shop/components/tires/26-inch/rene-herse-tpu-tubes-650b-26inch/',
+      photo:'' },
     { size:'650B',       model:'Loup Loup Pass',   nominal:'38 mm', nominal2:'',
       designRim:20, baseline:37,
       tread:'Smooth All-Road',     casings:['Extralight'],
       tubeless:false,  inProduction:true,   priority:1,
       maxPsi:75, maxPsiTubeless:null,
       link:'https://www.renehersecycles.com/shop/components/tires/650b/650bx38-loup-loup-pass/',
-      tubeLink:'https://www.renehersecycles.com/shop/components/tires/26-inch/rene-herse-tpu-tubes-650b-26inch/' },
+      tubeLink:'https://www.renehersecycles.com/shop/components/tires/26-inch/rene-herse-tpu-tubes-650b-26inch/',
+      photo:'' },
     { size:'650B',       model:'Babyshoe Pass',    nominal:'42 mm', nominal2:'',
       designRim:20, baseline:40,
       tread:'Smooth All-Road',     casings:['Extralight','Standard','Endurance'],
       tubeless:true,   inProduction:true,   priority:1,
       maxPsi:60, maxPsiTubeless:60,
       link:'https://www.renehersecycles.com/shop/components/tires/650b/650bx42-babyshoe-pass/',
-      tubeLink:'https://www.renehersecycles.com/shop/components/tires/26-inch/rene-herse-tpu-tubes-650b-26inch/' },
+      tubeLink:'https://www.renehersecycles.com/shop/components/tires/26-inch/rene-herse-tpu-tubes-650b-26inch/',
+      photo:'' },
     { size:'650B',       model:'Switchback Hill',  nominal:'48 mm', nominal2:'',
       designRim:20, baseline:50,
       tread:'Smooth All-Road',     casings:['Extralight','Standard','Endurance'],
       tubeless:true,   inProduction:true,   priority:1,
       maxPsi:55, maxPsiTubeless:55,
       link:'https://www.renehersecycles.com/shop/components/tires/wider-45mm-tires/650bx48-switchback-hill/',
-      tubeLink:'https://www.renehersecycles.com/shop/components/tires/26-inch/rene-herse-tpu-tubes-650b-26inch/' },
+      tubeLink:'https://www.renehersecycles.com/shop/components/tires/26-inch/rene-herse-tpu-tubes-650b-26inch/',
+      photo:'' },
     { size:'650B',       model:'Pumpkin Ridge',    nominal:'42 mm', nominal2:'',
       designRim:20, baseline:40,
       tread:'Dual-Purpose Knobby', casings:['Extralight','Standard','Endurance'],
       tubeless:true,   inProduction:true,   priority:1,
       maxPsi:60, maxPsiTubeless:60,
       link:'https://www.renehersecycles.com/shop/components/tires/narrower-45mm-tires/650bx42-pumpkin-ridge/',
-      tubeLink:'https://www.renehersecycles.com/shop/components/tires/26-inch/rene-herse-tpu-tubes-650b-26inch/' },
+      tubeLink:'https://www.renehersecycles.com/shop/components/tires/26-inch/rene-herse-tpu-tubes-650b-26inch/',
+      photo:'' },
     { size:'650B',       model:'Juniper Ridge',    nominal:'48 mm', nominal2:'',
       designRim:20, baseline:49,
       tread:'Dual-Purpose Knobby', casings:['Extralight','Standard','Endurance','Endurance Plus'],
       tubeless:true,   inProduction:true,   priority:1,
       maxPsi:55, maxPsiTubeless:55,
       link:'https://www.renehersecycles.com/shop/components/tires/wider-45mm-tires/650bx48-juniper-ridge-tc/',
-      tubeLink:'https://www.renehersecycles.com/shop/components/tires/26-inch/rene-herse-tpu-tubes-650b-26inch/' },
+      tubeLink:'https://www.renehersecycles.com/shop/components/tires/26-inch/rene-herse-tpu-tubes-650b-26inch/',
+      photo:'' },
     { size:'650B',       model:'Umtanum Ridge',    nominal:'2.3"',  nominal2:'54 mm',
       designRim:21, baseline:53,
       tread:'Dual-Purpose Knobby', casings:['Extralight','Standard','Endurance','Endurance Plus'],
       tubeless:true,   inProduction:true,   priority:1,
       maxPsi:55, maxPsiTubeless:55,
       link:'https://www.renehersecycles.com/shop/components/tires/650b/650b-x-55-umtanum-ridge-tc-tire/',
-      tubeLink:'https://www.renehersecycles.com/shop/components/tires/26-inch/rene-herse-tpu-tubes-650b-26inch/' },
+      tubeLink:'https://www.renehersecycles.com/shop/components/tires/26-inch/rene-herse-tpu-tubes-650b-26inch/',
+      photo:'' },
     { size:'700C / 29"', model:'Cayuse Pass',      nominal:'26 mm', nominal2:'',
       designRim:20, baseline:25.5,
       tread:'Smooth All-Road',     casings:['Extralight','Standard'],
       tubeless:false,  inProduction:true,   priority:1,
       maxPsi:105, maxPsiTubeless:null,
       link:'https://www.renehersecycles.com/shop/components/tires/narrower-45mm-tires/700cx26-cayuse-pass/',
-      tubeLink:'https://www.renehersecycles.com/shop/components/tires/700c/700c-tpu-tubes-metal-valves/' },
+      tubeLink:'https://www.renehersecycles.com/shop/components/tires/700c/700c-tpu-tubes-metal-valves/',
+      photo:'' },
     { size:'700C / 29"', model:'Chinook Pass',     nominal:'28 mm', nominal2:'',
       designRim:20, baseline:28,
       tread:'Smooth All-Road',     casings:['Extralight','Standard'],
       tubeless:false,  inProduction:true,   priority:1,
       maxPsi:105, maxPsiTubeless:null,
       link:'https://www.renehersecycles.com/shop/components/tires/narrower-45mm-tires/700cx28-chinook-pass/',
-      tubeLink:'https://www.renehersecycles.com/shop/components/tires/700c/700c-tpu-tubes-metal-valves/' },
+      tubeLink:'https://www.renehersecycles.com/shop/components/tires/700c/700c-tpu-tubes-metal-valves/',
+      photo:'' },
     { size:'700C / 29"', model:'Stampede Pass',    nominal:'32 mm', nominal2:'',
       designRim:20, baseline:31,
       tread:'Smooth All-Road',     casings:['Extralight','Standard'],
       tubeless:false,  inProduction:true,   priority:1,
       maxPsi:90, maxPsiTubeless:null,
       link:'https://www.renehersecycles.com/shop/components/tires/narrower-45mm-tires/700cx32-stampede-pass/',
-      tubeLink:'https://www.renehersecycles.com/shop/components/tires/700c/700c-tpu-tubes-metal-valves/' },
+      tubeLink:'https://www.renehersecycles.com/shop/components/tires/700c/700c-tpu-tubes-metal-valves/',
+      photo:'' },
     { size:'700C / 29"', model:'Orondo Grade',     nominal:'31 mm', nominal2:'',
       designRim:20, baseline:31,
       tread:'Smooth All-Road',     casings:['Extralight','Standard','Endurance'],
       tubeless:true,   inProduction:true,   priority:1,
       maxPsi:90, maxPsiTubeless:90,
       link:'https://www.renehersecycles.com/shop/components/tires/narrower-45mm-tires/700c-x-31-orondo-grade-tc-tire/',
-      tubeLink:'https://www.renehersecycles.com/shop/components/tires/700c/700c-tpu-tubes-metal-valves/' },
+      tubeLink:'https://www.renehersecycles.com/shop/components/tires/700c/700c-tpu-tubes-metal-valves/',
+      photo:'' },
     { size:'700C / 29"', model:'Bon Jon Pass',     nominal:'35 mm', nominal2:'',
       designRim:20, baseline:35,
       tread:'Smooth All-Road',     casings:['Extralight','Standard','Endurance'],
       tubeless:true,   inProduction:true,   priority:1,
       maxPsi:90, maxPsiTubeless:60,
       link:'https://www.renehersecycles.com/shop/components/tires/narrower-45mm-tires/700cx35-bon-jon-pass/',
-      tubeLink:'https://www.renehersecycles.com/shop/components/tires/700c/700c-tpu-tubes-metal-valves/' },
+      tubeLink:'https://www.renehersecycles.com/shop/components/tires/700c/700c-tpu-tubes-metal-valves/',
+      photo:'' },
     { size:'700C / 29"', model:'Barlow Pass',      nominal:'38 mm', nominal2:'',
       designRim:20, baseline:38,
       tread:'Smooth All-Road',     casings:['Extralight','Standard','Endurance'],
       tubeless:true,   inProduction:true,   priority:1,
       maxPsi:75, maxPsiTubeless:60,
       link:'https://www.renehersecycles.com/shop/components/tires/narrower-45mm-tires/700cx38-barlow-pass/',
-      tubeLink:'https://www.renehersecycles.com/shop/components/tires/700c/700c-tpu-tubes-metal-valves/' },
+      tubeLink:'https://www.renehersecycles.com/shop/components/tires/700c/700c-tpu-tubes-metal-valves/',
+      photo:'' },
     { size:'700C / 29"', model:'Snoqualmie Pass',  nominal:'44 mm', nominal2:'',
       designRim:20, baseline:42,
       tread:'Smooth All-Road',     casings:['Extralight','Standard','Endurance','Endurance Plus'],
       tubeless:true,   inProduction:true,   priority:1,
       maxPsi:75, maxPsiTubeless:60,
       link:'https://www.renehersecycles.com/shop/components/tires/narrower-45mm-tires/700cx44-snoqualmie-pass/',
-      tubeLink:'https://www.renehersecycles.com/shop/components/tires/700c/700c-tpu-tubes-metal-valves/' },
+      tubeLink:'https://www.renehersecycles.com/shop/components/tires/700c/700c-tpu-tubes-metal-valves/',
+      photo:'' },
     { size:'700C / 29"', model:'Hatcher Pass',     nominal:'48 mm', nominal2:'',
       designRim:21, baseline:47,
       tread:'Smooth All-Road',     casings:['Extralight','Standard','Endurance','Endurance Plus'],
       tubeless:true,   inProduction:true,   priority:1,
       maxPsi:55, maxPsiTubeless:55,
       link:'https://www.renehersecycles.com/shop/components/tires/wider-45mm-tires/700c-x-48-hatcher-pass-tc-tire/',
-      tubeLink:'https://www.renehersecycles.com/shop/components/tires/700c/700c-tpu-tubes-metal-valves/' },
+      tubeLink:'https://www.renehersecycles.com/shop/components/tires/700c/700c-tpu-tubes-metal-valves/',
+      photo:'' },
     { size:'700C / 29"', model:'Antelope Hill',    nominal:'55 mm', nominal2:'29" x 2.2"',
       designRim:20, baseline:54,
       tread:'Smooth All-Road',     casings:['Extralight','Standard','Endurance','Endurance Plus'],
       tubeless:true,   inProduction:true,   priority:1,
       maxPsi:55, maxPsiTubeless:55,
       link:'https://www.renehersecycles.com/shop/components/tires/wider-45mm-tires/700cx55-antelope-hill-tc/',
-      tubeLink:'https://www.renehersecycles.com/shop/components/tires/700c/700c-tpu-tubes-metal-valves/' },
+      tubeLink:'https://www.renehersecycles.com/shop/components/tires/700c/700c-tpu-tubes-metal-valves/',
+      photo:'' },
     { size:'700C / 29"', model:'Steilacoom',       nominal:'38 mm', nominal2:'',
       designRim:20, baseline:36,
       tread:'Dual-Purpose Knobby', casings:['Extralight','Standard','Endurance'],
       tubeless:true,   inProduction:true,   priority:1,
       maxPsi:75, maxPsiTubeless:60,
       link:'https://www.renehersecycles.com/shop/components/tires/narrower-45mm-tires/700cx38-steilacoom/',
-      tubeLink:'https://www.renehersecycles.com/shop/components/tires/700c/700c-tpu-tubes-metal-valves/' },
+      tubeLink:'https://www.renehersecycles.com/shop/components/tires/700c/700c-tpu-tubes-metal-valves/',
+      photo:'' },
     { size:'700C / 29"', model:'Hurricane Ridge',  nominal:'42 mm', nominal2:'',
       designRim:20, baseline:42,
       tread:'Dual-Purpose Knobby', casings:['Extralight','Standard','Endurance','Endurance Plus'],
       tubeless:true,   inProduction:false,  priority:1,
       maxPsi:null, maxPsiTubeless:null,
       link:'',
-      tubeLink:'https://www.renehersecycles.com/shop/components/tires/700c/700c-tpu-tubes-metal-valves/' },
+      tubeLink:'https://www.renehersecycles.com/shop/components/tires/700c/700c-tpu-tubes-metal-valves/',
+      photo:'' },
     { size:'700C / 29"', model:'Manastash Ridge',  nominal:'44 mm', nominal2:'',
       designRim:20, baseline:43,
       tread:'Dual-Purpose Knobby', casings:['Extralight','Standard','Endurance','Endurance Plus'],
       tubeless:true,   inProduction:true,   priority:1,
       maxPsi:75, maxPsiTubeless:60,
       link:'https://www.renehersecycles.com/shop/components/tires/narrower-45mm-tires/700c-x-44-manastash-ridge-tc-tire/',
-      tubeLink:'https://www.renehersecycles.com/shop/components/tires/700c/700c-tpu-tubes-metal-valves/' },
+      tubeLink:'https://www.renehersecycles.com/shop/components/tires/700c/700c-tpu-tubes-metal-valves/',
+      photo:'' },
     { size:'700C / 29"', model:'Oracle Ridge',     nominal:'48 mm', nominal2:'',
       designRim:21, baseline:47,
       tread:'Dual-Purpose Knobby', casings:['Extralight','Standard','Endurance','Endurance Plus'],
       tubeless:true,   inProduction:true,   priority:1,
       maxPsi:55, maxPsiTubeless:55,
       link:'https://www.renehersecycles.com/shop/components/tires/wider-45mm-tires/700c-x-48-mm-oracle-ridge-tc/',
-      tubeLink:'https://www.renehersecycles.com/shop/components/tires/700c/700c-tpu-tubes-metal-valves/' },
+      tubeLink:'https://www.renehersecycles.com/shop/components/tires/700c/700c-tpu-tubes-metal-valves/',
+      photo:'' },
     { size:'700C / 29"', model:'Fleecer Ridge',    nominal:'55 mm', nominal2:'29" x 2.2"',
       designRim:21, baseline:56,
       tread:'Dual-Purpose Knobby', casings:['Extralight','Standard','Endurance','Endurance Plus'],
       tubeless:true,   inProduction:true,   priority:1,
       maxPsi:55, maxPsiTubeless:55,
       link:'https://www.renehersecycles.com/shop/components/tires/wider-45mm-tires/700c-x-55-fleecer-ridge/',
-      tubeLink:'https://www.renehersecycles.com/shop/components/tires/700c/700c-tpu-tubes-metal-valves/' },
+      tubeLink:'https://www.renehersecycles.com/shop/components/tires/700c/700c-tpu-tubes-metal-valves/',
+      photo:'' },
     { size:'700C / 29"', model:'Corkscrew Climb',  nominal:'44 mm', nominal2:'',
       designRim:20, baseline:43,
       tread:'Semi-Slick',          casings:['Extralight','Standard','Endurance','Endurance Plus'],
       tubeless:true,   inProduction:true,   priority:1,
       maxPsi:60, maxPsiTubeless:60,
       link:'https://www.renehersecycles.com/shop/components/tires/narrower-45mm-tires/700c-x-44-corkscrew-climb-tc-semi-slick/',
-      tubeLink:'https://www.renehersecycles.com/shop/components/tires/700c/700c-tpu-tubes-metal-valves/' },
+      tubeLink:'https://www.renehersecycles.com/shop/components/tires/700c/700c-tpu-tubes-metal-valves/',
+      photo:'' },
     { size:'700C / 29"', model:'Poteau Mountain',  nominal:'48 mm', nominal2:'',
       designRim:21, baseline:47,
       tread:'Semi-Slick',          casings:['Extralight','Standard','Endurance','Endurance Plus'],
       tubeless:true,   inProduction:true,   priority:1,
       maxPsi:55, maxPsiTubeless:55,
       link:'https://www.renehersecycles.com/shop/components/tires/wider-45mm-tires/700c-x-48-poteau-mountain-tc-semi-slick/',
-      tubeLink:'https://www.renehersecycles.com/shop/components/tires/700c/700c-tpu-tubes-metal-valves/' },
+      tubeLink:'https://www.renehersecycles.com/shop/components/tires/700c/700c-tpu-tubes-metal-valves/',
+      photo:'' },
     { size:'32"',        model:'Indiana Pass',     nominal:'55 mm', nominal2:'32" x 2.2"',
       designRim:25, baseline:56,
       tread:'Semi-Slick',          casings:['Extralight','Standard','Endurance','Endurance Plus'],
       tubeless:true,   inProduction:true,   priority:1,
       maxPsi:51, maxPsiTubeless:51,
       link:'https://www.renehersecycles.com/shop/components/tires/wider-45mm-tires/32x22-indiana-pass-tc-semi-slick/',
-      tubeLink:'https://www.renehersecycles.com/shop/components/tires/tubes/rene-herse-tpu-tube-32-inch/' },
+      tubeLink:'https://www.renehersecycles.com/shop/components/tires/tubes/rene-herse-tpu-tube-32-inch/',
+      photo:'' },
   ];
   // ── END GENERATED CATALOG ────────────────────────────────────────────
 
@@ -311,16 +291,8 @@
   // Casings, soft → tough. Only Extralight changes the measured width.
   var TF_CASING_ORDER = ['Extralight', 'Standard', 'Endurance', 'Endurance Plus'];
 
-  // Riding style → casing, and nothing else feeds in (Jan, 21 Aug).
-  //
-  // The width finder adjusts this by rider weight, because tough casings aren't
-  // made in the narrow widths it recommends to light riders — a proxy for
-  // availability, and a reasonable one for a tab with no catalog behind it. This
-  // tab has the catalog: tireFinderCasings() below knows exactly which casings
-  // each tire is built in and substitutes when one isn't offered. Guessing from
-  // weight on top of that was wrong twice over — it denied Endurance Plus to a
-  // light rider who had asked for a tire that comes in it, and it made riding
-  // style the only input the rider could see moving the answer.
+  // Riding style → casing, and nothing else feeds in (Jan, 21 Aug). Casings a
+  // tire is not built in are substituted in tireFinderCasings().
   var TF_CASING_BY_STYLE = {
     smooth:           'Extralight or Standard',
     endurance:        'Endurance',
@@ -351,8 +323,9 @@
   // different sizes and the width the rider typed should win.
   var TF_TREAD_TOLERANCE = 2.5;
 
-  // ETRTO maximum for hookless rims, by the width printed on the tire (Jan,
-  // Q38). Shared by the Pro calculator and the Tire Finder. Bands start at the
+  // ETRTO maximum for tubeless tires on hookless rims, by the width printed on
+  // the tire (Jan, Q38). It does not apply with inner tubes: Rene Herse has
+  // confirmed and tested that (Jan, 28 Dec). Shared by the Pro calculator and the Tire Finder. Bands start at the
   // width shown; anything narrower than the first band gets its 5 bar. The
   // limit is bar × 14.5 unrounded, so it is never nudged above the bar figure;
   // `text` is how the table Jan approved reads.
@@ -382,10 +355,14 @@
   var TF_TOO_HIGH_MSG = 'For your bike/rider weight, the narrow tire you’ve selected requires ' +
                         'a pressure that is higher than recommended. Please select a wider tire.';
 
-  // Jan's message, naming the limit when it is the hookless rim's rather than the tire's.
-  function tfHooklessMsg(limit) {
-    return 'For your bike/rider weight, the tire you’ve selected requires a pressure that is ' +
-           'higher than the ' + limit.text + ' ETRTO limit for hookless rims. Please select a wider tire.';
+  // Jan's message (28 Dec), shared by both calculators. The two differ only in
+  // which way out comes first: Tire Finder riders are choosing a tire, so a
+  // wider one leads; calculator riders already own theirs, so tubes do.
+  // `which` is 'front ' or 'rear ' when only one of the Pro tab's wheels is over.
+  function hooklessMsg(limit, tubesFirst, which) {
+    return 'For your bike/rider weight, the selected ' + (which || '') + 'tire width requires more pressure than the ' +
+           limit.text + ' ETRTO limit for tubeless tires on hookless rims. For safety, please ' +
+           (tubesFirst ? 'use inner tubes OR select a wider tire.' : 'select a wider tire OR use inner tubes.');
   }
 
   // Q5/Q17: how far the recommended tire has to be from the requested width before
@@ -469,6 +446,22 @@
     upright:      { f: -4, r:  4 },
   };
 
+  // What a blank field stands for (Jan, 28 Dec): many riders don't know what
+  // their bike weighs, and 23 mm is the most common rim on recent bikes.
+  var DEFAULT_BIKE_LB = 22;
+  var DEFAULT_RIM_MM  = 23;
+
+  // Larger wheels take slightly less pressure: 0.5 psi per 3" of diameter, with
+  // 700C / 29" as the baseline (Jan, 28 Dec). Pro tab and Tire Finder only; the
+  // Simple tab doesn't ask for a wheel size. Keyed by sizePrefix().
+  var WHEEL_DIAMETER_IN = { '26"': 26, '650B': 27.5, '700C': 29, '32"': 32 };
+  var WHEEL_PSI_PER_IN  = 0.5 / 3;
+
+  function wheelSizePsi(size) {
+    var inches = WHEEL_DIAMETER_IN[sizePrefix(size)];
+    return inches ? (WHEEL_DIAMETER_IN['700C'] - inches) * WHEEL_PSI_PER_IN : 0;
+  }
+
   var LB_PER_KG   = 2.20462;
   var BAR_PER_PSI = 0.0689476;
 
@@ -503,7 +496,6 @@
     activeTab: null, // set from the DOM on init — which tabs exist varies by page
     s:  { unit: defaultUnit, feel:'soft',              outUnit: defaultUnit, lastPsi: null },
     p:  { unit: defaultUnit, feel:'soft', tube:'tubes', outUnit: defaultUnit, lastFPsi: null, lastRPsi: null },
-    wf: { unit: defaultUnit, feel:'soft',              outUnit: defaultUnit, lastPsi: null, lastWidth: null },
     tf: { unit: defaultUnit, feel:'soft', tube:'tubes', outUnit: defaultUnit, lastPsi: null,
           browse: null, ladder: [], currentKey: null },
     cl: {},   // no units, no weights — just two measurements in mm
@@ -511,12 +503,13 @@
 
   // Shared fields synced on tab switch (only between tabs present on the page)
   var SHARED_FIELDS = [
-    { s: 'rhc-s-rider', p: 'rhc-p-rider', wf: 'rhc-wf-rider', tf: 'rhc-tf-rider' },
-    { s: 'rhc-s-bike',  p: 'rhc-p-bike',  wf: 'rhc-wf-bike',  tf: 'rhc-tf-bike'  },
+    { s: 'rhc-s-rider', p: 'rhc-p-rider', tf: 'rhc-tf-rider' },
+    { s: 'rhc-s-bike',  p: 'rhc-p-bike',  tf: 'rhc-tf-bike'  },
     // Same physical measurement in both tabs, so don't make anyone type it twice.
     // Tabs missing from a map are skipped, so this is safe on any page.
     { p: 'rhc-p-rimw',  tf: 'rhc-tf-rimw' },
     { p: 'rhc-p-rimtype', tf: 'rhc-tf-rimtype' },
+    { p: 'rhc-p-wheel', tf: 'rhc-tf-size' },
   ];
 
   // Tab slug (from the shortcode / DOM id) → internal state prefix.
@@ -524,7 +517,6 @@
   var TAB_PREFIX = {
     'simple':       's',
     'pro':          'p',
-    'width-finder': 'wf',
     'tire-finder':  'tf',
     'clearance':    'cl',
   };
@@ -532,7 +524,6 @@
   var TAB_IDS = {
     s:  'rhc-tab-simple',
     p:  'rhc-tab-pro',
-    wf: 'rhc-tab-width-finder',
     tf: 'rhc-tab-tire-finder',
     cl: 'rhc-tab-clearance',
   };
@@ -584,7 +575,7 @@
     }).format(value);
   }
 
-  // Simple / width finder rounding: nearest 1 psi or 0.1 bar
+  // Simple / tire finder rounding: nearest 1 psi or 0.1 bar
   function fmtPressureVal(psi, unit) {
     if (unit === 'metric') {
       return { val: fmtNum(psi * BAR_PER_PSI, 1), unit: 'bar' };
@@ -611,6 +602,12 @@
     return unit === 'us' ? v : v * LB_PER_KG; // always return lb
   }
 
+  // Bike weight is optional.
+  function getBikeWeight(id, fallbackUnit) {
+    var lb = getWeight(id, fallbackUnit);
+    return lb > 0 ? lb : DEFAULT_BIKE_LB;
+  }
+
   // ═══════════════════════════════════════════
   // UI HELPERS
   // ═══════════════════════════════════════════
@@ -635,7 +632,7 @@
       });
     });
 
-    // Tire width — simple ↔ pro only (the width finder has no width input)
+    // Tire width — simple ↔ pro only (the tire finder asks for a wanted width instead)
     var sw = el('rhc-s-width'), fw = el('rhc-p-fw'), rw = el('rhc-p-rw');
     if (!sw || !fw || !rw) return;
     if (fromPrefix === 's') {
@@ -681,7 +678,6 @@
     if (!prefix || !el(TAB_IDS[prefix])) return;
     if (prefix === 's')       window.rhcTpcCalcSimple();
     else if (prefix === 'p')  window.rhcTpcCalcPro();
-    else if (prefix === 'wf') window.rhcTpcCalcWidthFinder();
     else if (prefix === 'tf') window.rhcTpcCalcTireFinder();
     else if (prefix === 'cl') window.rhcTpcCalcClearance();
   }
@@ -704,7 +700,7 @@
   // ═══════════════════════════════════════════
   // PUBLIC API (called from onclick attributes)
   // ═══════════════════════════════════════════
-  // `slug` is the tab slug from the shortcode (e.g. 'width-finder'), not a prefix.
+  // `slug` is the tab slug from the shortcode (e.g. 'tire-finder'), not a prefix.
   window.rhcTpcSwitchTab = function(slug, btn) {
     // Scope to this instance so two shortcodes on one page don't fight.
     var root = btn.closest('.rhc-tpc');
@@ -735,7 +731,7 @@
         ? 'N/A'
         : (function(){ var v = fmtProPressure(state.p.lastRPsi, u); return v.val + ' <span class="unit">' + v.unit + '</span>'; }());
     } else {
-      // Simple and width finder both render a single combined pressure.
+      // Simple and tire finder both render a single combined pressure.
       var outEl = el('rhc-' + prefix + '-out-psi');
       if (outEl && state[prefix].lastPsi === null) {
         outEl.innerHTML = '—';   // tire finder: over the tire's maximum, see tireFinderPressure()
@@ -755,7 +751,10 @@
   window.rhcTpcSetUnit = function(prefix, unit) {
     if (!state[prefix]) return;
     state[prefix].unit = unit;
-    state[prefix].outUnit = unit; // reset output unit to follow the new tab unit
+    // The result follows the tab's units until the rider flips its psi/bar switch,
+    // which then holds until the units are changed here again. The calculators
+    // must not touch outUnit, or every keystroke undoes the rider's choice.
+    state[prefix].outUnit = unit;
     var usBtn     = el('rhc-' + prefix + '-unit-us');
     var metricBtn = el('rhc-' + prefix + '-unit-metric');
     if (usBtn)     usBtn.classList.toggle('active',     unit === 'us');
@@ -803,20 +802,19 @@
     var unit    = state.s.unit;
     var width   = parseInt(document.getElementById('rhc-s-width').value);
     var rider   = getWeight('rhc-s-rider', unit);
-    var bike    = getWeight('rhc-s-bike', unit);
+    var bike    = getBikeWeight('rhc-s-bike', unit);
     var terrain     = document.getElementById('rhc-s-terrain').value;
     var feel        = terrain === 'smooth' ? 'firm' : 'soft';
     var terrainMult = terrain === 'coarse-gravel' ? 0.95
                     : terrain === 'rough-gravel'  ? 1.05
                     : 1;
 
-    if (!width || !rider || !bike) return hideResults('s');
+    if (!width || !rider) return hideResults('s');
 
     var totalLb = rider + bike;
     var psi     = calcPSI(totalLb, width, feel) * terrainMult;
 
     state.s.lastPsi = psi;
-    state.s.outUnit = unit;
 
     setWeightWarning('s', rider, bike);
     renderOutPressure('s');
@@ -833,13 +831,13 @@
     var fw      = parseInt(document.getElementById('rhc-p-fw').value);
     var rw      = parseInt(document.getElementById('rhc-p-rw').value);
     var rider   = getWeight('rhc-p-rider', unit);
-    var bike    = getWeight('rhc-p-bike', unit);
+    var bike    = getBikeWeight('rhc-p-bike', unit);
     var fp      = getWeight('rhc-p-fp', unit);
     var rp      = getWeight('rhc-p-rp', unit);
     var bp      = getWeight('rhc-p-bp', unit);
     var terrain = document.getElementById('rhc-p-terrain').value;
     var rimwRaw = parseFloat(document.getElementById('rhc-p-rimw').value);
-    var rimw    = isNaN(rimwRaw) ? 23 : Math.max(10, rimwRaw);
+    var rimw    = isNaN(rimwRaw) ? DEFAULT_RIM_MM : Math.max(10, rimwRaw);
     var rimtype = document.getElementById('rhc-p-rimtype').value;
     var tube    = state.p.tube;
     var fcVal   = document.getElementById('rhc-p-fc').value;
@@ -848,7 +846,7 @@
     var fsVal   = document.getElementById('rhc-p-framesize').value;
     var posVal  = document.getElementById('rhc-p-position').value;
 
-    if (!fw || !rw || !rider || !bike) return hideResults('p');
+    if (!fw || !rw || !rider) return hideResults('p');
 
     // 1. Per-wheel effective weights: bikepacking split evenly, panniers added to their wheel
     var baseLb  = rider + bike + bp;
@@ -882,30 +880,30 @@
     var fPct   = (btAdj.f + fsAdj.f + posAdj.f) / 100;
     var rPct   = (btAdj.r + fsAdj.r + posAdj.r) / 100;
 
-    // 6. Compute pressures: base (scaled by per-wheel load) → % adj → terrain → casing → rim
+    // 6. Compute pressures: base (scaled by per-wheel load) → % adj → terrain → casing → rim → wheel size
+    var wheelPsi = wheelSizePsi(document.getElementById('rhc-p-wheel').value);
     var fBaseScale = (2 * fEffLb) / totalLb;
     var rBaseScale = (2 * rEffLb) / totalLb;
-    var fPsi = (calcPSI(totalLb, fw, feel) * fBaseScale * (1 + fPct) * terrainMult + fcAdj) * rimMult;
-    var rPsi = (calcPSI(totalLb, rw, feel) * rBaseScale * (1 + rPct) * terrainMult + rcAdj) * rimMult;
+    var fPsi = (calcPSI(totalLb, fw, feel) * fBaseScale * (1 + fPct) * terrainMult + fcAdj) * rimMult + wheelPsi;
+    var rPsi = (calcPSI(totalLb, rw, feel) * rBaseScale * (1 + rPct) * terrainMult + rcAdj) * rimMult + wheelPsi;
 
     // 7. Hookless / tubeless caps
     var notes = [];
     var TUBELESS_MAX = 60;
 
     // The width dropdowns are the printed width, which is what the ETRTO
-    // table goes by (Jan, Q38).
-    if (rimtype === 'hookless' || rimtype === 'dk') {
+    // table goes by (Jan, Q38). Tubeless only: tubes lift the limit.
+    if (tube === 'tubeless' && (rimtype === 'hookless' || rimtype === 'dk')) {
       var fLimit = hooklessLimit(fw), rLimit = hooklessLimit(rw);
-      if (fPsi > fLimit.psi) {
-        notes.push('⚠️ Your front tire/rim combination requires pressure that exceeds the ' + fLimit.text +
-                   ' ETRTO limit for ' + fw + ' mm tires on hookless rims.');
-        fPsi = null;
+      var fOver  = fPsi > fLimit.psi, rOver = rPsi > rLimit.psi;
+      if (fOver && rOver && fLimit.psi === rLimit.psi) {
+        notes.push('⚠️ ' + hooklessMsg(fLimit, true));   // one message covers both wheels
+      } else {
+        if (fOver) notes.push('⚠️ ' + hooklessMsg(fLimit, true, 'front '));
+        if (rOver) notes.push('⚠️ ' + hooklessMsg(rLimit, true, 'rear '));
       }
-      if (rPsi !== null && rPsi > rLimit.psi) {
-        notes.push('⚠️ Your rear tire/rim combination requires pressure that exceeds the ' + rLimit.text +
-                   ' ETRTO limit for ' + rw + ' mm tires on hookless rims.');
-        rPsi = null;
-      }
+      if (fOver) fPsi = null;
+      if (rOver) rPsi = null;
     }
 
     if (tube === 'tubeless') {
@@ -922,7 +920,6 @@
     // 8. Format output — Pro: 0.1 psi / 0.01 bar
     state.p.lastFPsi = fPsi;
     state.p.lastRPsi = rPsi;
-    state.p.outUnit  = unit;
 
     setWeightWarning('p', rider, bike);
     renderOutPressure('p');
@@ -936,64 +933,6 @@
     }
 
     document.getElementById('rhc-p-result').classList.add('visible');
-  };
-
-  // ═══════════════════════════════════════════
-  // WIDTH FINDER  ("How Wide Should I Run?")
-  // ═══════════════════════════════════════════
-  window.rhcTpcCalcWidthFinder = function() {
-    clearError('wf');
-    var unit         = state.wf.unit;
-    var rider        = getWeight('rhc-wf-rider', unit);
-    var bike         = getWeight('rhc-wf-bike', unit);
-    var style        = document.getElementById('rhc-wf-style').value;
-    var ridingStyle  = document.getElementById('rhc-wf-ridingstyle').value;
-    var feel         = style === 'road' ? 'firm' : 'soft';
-
-    if (!rider || !bike) return hideResults('wf');
-
-    var totalLb    = rider + bike;
-    var totalKg    = totalLb / LB_PER_KG;
-    var mult       = WIDTH_FINDER_MULT[style];
-    var idealWidth = Math.sqrt(totalKg * mult);
-
-    // Snap to nearest RH width
-    var best = RH_WIDTHS[0];
-    var bestDiff = Math.abs(idealWidth - best);
-    RH_WIDTHS.forEach(function(w) {
-      var d = Math.abs(idealWidth - w);
-      if (d < bestDiff) { bestDiff = d; best = w; }
-    });
-    if (best > 55) best = 55;
-
-    var calcW   = RH_CALC_WIDTH[best];
-    var psi     = calcPSI(totalLb, calcW, feel);
-    var casing  = widthFinderCasing(style, ridingStyle, totalLb, rider);
-    var tread   = WIDTH_FINDER_TREAD[style]  || WIDTH_FINDER_TREAD.road;
-
-    state.wf.lastPsi   = psi;
-    state.wf.lastWidth = calcW;
-    state.wf.outUnit   = unit;
-
-    setWeightWarning('wf', rider, bike);
-    document.getElementById('rhc-wf-out-width').innerHTML =
-      RH_DISPLAY[best] + ' <span class="unit">mm</span>';
-    document.getElementById('rhc-wf-out-casing').textContent = casing;
-    document.getElementById('rhc-wf-out-tread').textContent  = tread;
-    renderOutPressure('wf');
-
-    // Q13: offer the handoff only when the tire finder is actually on this page.
-    var wfNote = document.getElementById('rhc-wf-result-note');
-    if (el(TAB_IDS.tf)) {
-      wfNote.style.display = 'block';
-      wfNote.innerHTML =
-        '<button type="button" class="link-btn" onclick="rhcTpcSendToFinder(this)">' +
-        'Find your Rene Herse tire based on this recommendation.</button>';
-    } else {
-      wfNote.style.display = 'none';
-    }
-
-    document.getElementById('rhc-wf-result').classList.add('visible');
   };
 
   // ═══════════════════════════════════════════
@@ -1037,30 +976,21 @@
   // spreadsheet exactly (29→30, 41→42, 52→54). Confirmed by Jan on 18 Aug (Q15):
   // quoting the wider of the two is the safe direction, because a tire that comes
   // out slightly narrower than advertised still fits the frame.
-  // The width a tire is *matched* against: what it measures on the rider's rim,
-  // before casing and tubeless are taken into account. Riding style chooses the
-  // casing, and casing changes width — so matching on the finished width let
-  // riding style decide which tire, and therefore which tread, a rider was sent
-  // to. Jan asked for riding style to settle the casing and nothing else
-  // (21 Aug), so selection uses this and display uses the width below.
-  function tireFitWidth(tire, rimW) {
-    var w = tire.baseline;
-    if (rimW && rimW > tire.designRim) w += (rimW - tire.designRim) * TF_RIM_PER_MM;
-    return w;
-  }
-
-  // What the tire actually measures for this rider's setup — shown in the result
-  // and used for the pressure.
+  //
+  // This is what the tire actually measures for this rider's setup: shown in the
+  // result and used for the pressure, but NOT for choosing the tire. Tires are
+  // matched on their catalog baseline alone, because casing (Jan, 21 Aug) and
+  // rim width (Jan, 28 Dec) must not tip a rider into a different tire or tread.
   function tireActualWidth(tire, casings, tubeless, rimW) {
-    var w = tireFitWidth(tire, rimW);
+    var w = tire.baseline;
+    if (rimW > tire.designRim) w += (rimW - tire.designRim) * TF_RIM_PER_MM;
     if (casings.indexOf('Extralight') !== -1) w *= TF_EXTRALIGHT_FACTOR;
     if (tubeless) w *= TF_TUBELESS_FACTOR;
     return w;
   }
 
   // How much of a tire's width comes from the rim rather than the tire, so the
-  // result can say so. Zero when the rider left the rim field blank or is on the
-  // rim the tire was designed around.
+  // result can say so. Zero on the rim the tire was designed around.
   function tireRimGain(tire, casings, tubeless, rimW) {
     return tireActualWidth(tire, casings, tubeless, rimW) -
            tireActualWidth(tire, casings, tubeless, 0);
@@ -1101,15 +1031,13 @@
     var prefs = tireFinderTreadPrefs(wantTread);
     return pool.map(function(tire) {
       var resolved = tireFinderCasings(tire, casingPhrase);
-      var fitW     = tireFitWidth(tire, rimW);
       var actualW  = tireActualWidth(tire, resolved.casings, tubeless, rimW);
       return {
         tire: tire,
         casings: resolved.casings,
         casingSubstituted: resolved.substituted,
         actualW: actualW,
-        fitW: fitW,
-        widthDiff: Math.abs(fitW - requestedW),
+        widthDiff: Math.abs(tire.baseline - requestedW),
         treadMatch: tire.tread === wantTread,
         treadRank: prefs.indexOf(tire.tread),
         // Q26: Orondo Grade is the tubeless build of Stampede Pass, so a rider on
@@ -1161,17 +1089,20 @@
   //      step 2 again with it;
   //   4. still over the maximum → no pressure at all; the card says to go wider.
   // The maximum differs between tubes and tubeless on some tires (Jan, 12 Oct).
-  // On a hookless rim it is the lower of that and the ETRTO limit — "whichever
+  // Tubeless on a hookless rim it is the lower of that and the ETRTO limit — "whichever
   // is lowest" — and the steps are the same. With no maximum from either, a
   // tire skips all of it.
   function tireFinderPressure(cand, totalLb, feel, tubeless, rimW, hookless) {
+    var wheelPsi = wheelSizePsi(cand.tire.size);
+    function pressure() { return calcPSI(totalLb, actualW, feel) + wheelPsi; }
+
     var max     = tubeless ? cand.tire.maxPsiTubeless : cand.tire.maxPsi;
-    var rimMax  = hookless ? hooklessLimit(tirePrintedWidth(cand.tire)) : null;
+    var rimMax  = hookless && tubeless ? hooklessLimit(tirePrintedWidth(cand.tire)) : null;
     var byRim   = !!rimMax && (!max || rimMax.psi < max);
     if (byRim) max = rimMax.psi;
     var casings = cand.casings;
     var actualW = cand.actualW;
-    var psi     = calcPSI(totalLb, actualW, feel);
+    var psi     = pressure();
     var plan    = { casings: casings, actualW: actualW, psi: psi,
                     toughened: false, tooHigh: false, rimMax: byRim ? rimMax : null };
     if (!max) return plan;
@@ -1179,7 +1110,7 @@
     function soften() {
       if (psi > max && feel === 'firm') {
         feel = 'soft';
-        psi  = calcPSI(totalLb, actualW, feel);
+        psi  = pressure();
       }
     }
     soften();
@@ -1189,7 +1120,7 @@
         cand.tire.casings.indexOf('Endurance') !== -1) {
       casings = ['Endurance'];
       actualW = tireActualWidth(cand.tire, casings, tubeless, rimW);
-      psi     = calcPSI(totalLb, actualW, feel);
+      psi     = pressure();
       plan.toughened = true;
       soften();
     }
@@ -1224,11 +1155,32 @@
     }
   }
 
+  // Photo of the tire, linked like its name, when the spreadsheet has one. Left
+  // alone while the tire is unchanged so typing a weight doesn't make it blink;
+  // taken away if the address turns out not to load.
+  function renderTirePhoto(target, tire) {
+    if (!target || target.getAttribute('data-photo') === tire.photo) return;
+    target.setAttribute('data-photo', tire.photo);
+    target.textContent = '';
+    if (!tire.photo) return;
+    var img = document.createElement('img');
+    img.alt = tireDisplayName(tire);
+    img.onerror = function() { if (img.parentNode) img.parentNode.removeChild(img); };
+    img.src = tire.photo;
+    var holder = target;
+    if (tire.link) {
+      holder = document.createElement('a');
+      holder.href = tire.link;
+      target.appendChild(holder);
+    }
+    holder.appendChild(img);
+  }
+
   window.rhcTpcCalcTireFinder = function() {
     clearError('tf');
     var unit        = state.tf.unit;
     var rider       = getWeight('rhc-tf-rider', unit);
-    var bike        = getWeight('rhc-tf-bike', unit);
+    var bike        = getBikeWeight('rhc-tf-bike', unit);
     var size        = el('rhc-tf-size').value;
     var requestedW  = parseInt(el('rhc-tf-width').value, 10);
     // DOM id is historical — the field is labeled "Bike" since 21 Aug. Named
@@ -1239,19 +1191,18 @@
     var ridingStyle = el('rhc-tf-ridingstyle').value;
     var tubeless    = state.tf.tube === 'tubeless';
     var feel        = bikeType === 'road' ? 'firm' : 'soft';
-    // Optional. Blank means "the rim this tire was designed around", which is the
-    // honest default -- plenty of riders won't know their internal rim width.
-    // Out-of-range numbers are ignored rather than clamped: clamping 200 down to
-    // 45 would invent a measurement the rider never gave us.
+    // Optional: blank means DEFAULT_RIM_MM. Out-of-range numbers get the default
+    // too rather than being clamped: clamping 200 down to 45 would invent a
+    // measurement the rider never gave us.
     var rimRaw      = parseFloat(el('rhc-tf-rimw').value);
     var rimGiven    = isFinite(rimRaw);
     var rimOk       = rimGiven && rimRaw >= TF_RIM_MIN && rimRaw <= TF_RIM_MAX;
-    var rimW        = rimOk ? rimRaw : 0;
+    var rimW        = rimOk ? rimRaw : DEFAULT_RIM_MM;
     // "Don't know" counts as hookless, as it does in the Pro calculator.
     var rimTypeEl   = el('rhc-tf-rimtype');
     var hookless    = !!rimTypeEl && rimTypeEl.value !== 'hooks';
 
-    if (!rider || !bike) return hideResults('tf');
+    if (!rider) return hideResults('tf');
 
     var inSize = TIRE_CATALOG.filter(function(t) {
       return t.size === size && t.inProduction;
@@ -1282,7 +1233,7 @@
     // for them.
     var ladder = cands
       .filter(function(c) { return c.tire.tread === recommended.tire.tread; })
-      .sort(function(a, b) { return a.fitW - b.fitW; });
+      .sort(function(a, b) { return a.tire.baseline - b.tire.baseline; });
     state.tf.ladder = ladder.map(function(c) { return tireKey(c.tire); });
 
     // If the rider stepped away from our recommendation, show what they stepped
@@ -1311,10 +1262,10 @@
     pick = shown;
 
     state.tf.lastPsi = plan.tooHigh ? null : plan.psi;
-    state.tf.outUnit = unit;
 
     setWeightWarning('tf', rider, bike);
     renderTireName(el('rhc-tf-out-tire'), pick.tire);
+    renderTirePhoto(el('rhc-tf-photo'), pick.tire);
     var hint = el('rhc-tf-link-hint');
     if (hint) hint.style.display = pick.tire.link ? 'block' : 'none';
     el('rhc-tf-out-width').innerHTML    = fmtNum(pick.actualW, 1) + ' <span class="unit">mm</span>';
@@ -1323,7 +1274,7 @@
     renderOutPressure('tf');
     var pWarn = el('rhc-tf-pressure-warning');
     if (pWarn) {
-      pWarn.textContent   = !plan.tooHigh ? '' : plan.rimMax ? tfHooklessMsg(plan.rimMax) : TF_TOO_HIGH_MSG;
+      pWarn.textContent   = !plan.tooHigh ? '' : plan.rimMax ? hooklessMsg(plan.rimMax, false) : TF_TOO_HIGH_MSG;
       pWarn.style.display = plan.tooHigh ? 'block' : 'none';
     }
 
@@ -1348,7 +1299,12 @@
     // this describes our recommendation, and calling a tire the rider deliberately
     // stepped to "the closest available" is both wrong and self-contradictory
     // next to the browsing note below.
-    if (!state.tf.browse && Math.abs(pick.actualW - requestedW) >= TF_WIDTH_NOTE_THRESHOLD) {
+    // Judged on the tire itself, by catalog width or printed size, whichever is
+    // nearer: asking for a 48 and getting the 48 is not a size that moved, however
+    // wide it measures on this rider's rim.
+    var sizeMoved = Math.min(Math.abs(pick.tire.baseline - requestedW),
+                             Math.abs(tirePrintedWidth(pick.tire) - requestedW));
+    if (!state.tf.browse && sizeMoved >= TF_WIDTH_NOTE_THRESHOLD) {
       notes.push('Closest size available — you asked for ' + requestedW + ' mm and the nearest ' +
                  sizePrefix(size) + ' Rene Herse tire measures ' + Math.round(pick.actualW) + ' mm.');
     }
@@ -1360,13 +1316,13 @@
 
     if (rimGiven && !rimOk) {
       notes.push('That rim width doesn\u2019t look like an internal measurement — those run ' +
-                 TF_RIM_MIN + ' to ' + TF_RIM_MAX + ' mm — so we\u2019ve ignored it.');
+                 TF_RIM_MIN + ' to ' + TF_RIM_MAX + ' mm — so we\u2019ve used ' + DEFAULT_RIM_MM + ' mm.');
     }
 
     // Jan's "On your rims, ..." explainer from Q5, now that there is a rim field.
     var rimGain = tireRimGain(pick.tire, pick.casings, tubeless, rimW);
-    if (rimGain >= 0.1) {
-      notes.push('On your ' + fmtNum(rimW, 0) + ' mm rims this tire measures ' +
+    if (rimOk && rimGain >= 0.1) {
+      notes.push('On your ' + fmtNum(rimW, rimW % 1 ? 1 : 0) + ' mm rims this tire measures ' +
                  fmtNum(pick.actualW, 1) + ' mm — about ' + fmtNum(rimGain, 1) +
                  ' mm wider than on a ' + pick.tire.designRim + ' mm rim.');
     }
@@ -1491,43 +1447,6 @@
     el('rhc-cl-result').classList.add('visible');
   };
 
-  // Q13: hand the width finder's recommendation across to the tire finder.
-  // Clicking the real tab button keeps tab switching in one place, and quietly
-  // does nothing if the tire finder isn't on this page.
-  // How Wide's riding surface → the Tire Finder's bike and gravel answers. Each
-  // pair lands on the tread How Wide shows, via TF_TREAD.
-  var WF_TO_TF = {
-    road:      { bike: 'road',      gravel: 'never' },
-    allroad:   { bike: 'allroad',   gravel: 'occasional' },
-    gravel:    { bike: 'gravel',    gravel: 'often' },
-    adventure: { bike: 'adventure', gravel: 'most' },
-  };
-
-  // Carry the How Wide answers across, overwriting whatever the rider chose in
-  // the Tire Finder earlier: otherwise a stale "gravel most of the time" turns
-  // a Road recommendation into a knobby (Jan, 10 Oct). Wheel size, rim and
-  // tubeless stay as they were -- How Wide doesn't ask about them.
-  window.rhcTpcSendToFinder = function(btn) {
-    var root = btn.closest('.rhc-tpc');
-    if (!root) return;
-    var widthSel = el('rhc-tf-width');
-    if (widthSel && state.wf.lastWidth) widthSel.value = String(Math.round(state.wf.lastWidth));
-    var map = WF_TO_TF[el('rhc-wf-style').value];
-    if (map) {
-      el('rhc-tf-terrain').value = map.bike;
-      el('rhc-tf-gravel').value  = map.gravel;
-    }
-    el('rhc-tf-ridingstyle').value = el('rhc-wf-ridingstyle').value;
-    state.tf.browse = null;
-    var navBtns = root.querySelectorAll('.tab-nav .tab-btn');
-    for (var i = 0; i < navBtns.length; i++) {
-      if ((navBtns[i].getAttribute('onclick') || '').indexOf("'tire-finder'") !== -1) {
-        navBtns[i].click();
-        return;
-      }
-    }
-  };
-
   // ═══════════════════════════════════════════
   // INIT (DOM ready)
   // ═══════════════════════════════════════════
@@ -1556,6 +1475,17 @@
       opt.textContent = w + ' mm';
       sel.appendChild(opt);
     }
+  }
+
+  function buildSizeDropdown(id) {
+    var sel = el(id);
+    if (!sel) return;
+    TIRE_SIZES.forEach(function(size) {
+      var opt = document.createElement('option');
+      opt.value = size;
+      opt.textContent = size;
+      sel.appendChild(opt);
+    });
   }
 
   function onField(id, prefix, event) {
@@ -1587,6 +1517,8 @@
     onField('rhc-s-terrain',    's', 'change');
 
     // Pro tab
+    buildSizeDropdown('rhc-p-wheel');
+    onField('rhc-p-wheel',      'p', 'change');
     onField('rhc-p-fw',         'p', 'change');
     onField('rhc-p-rw',         'p', 'change');
     onField('rhc-p-fc',         'p', 'change');
@@ -1618,15 +1550,7 @@
     buildWidthDropdown('rhc-tf-width');
     var tfWidth = el('rhc-tf-width');
     if (tfWidth) tfWidth.value = '42'; // mid-range starting point, not the 25 mm floor
-    var sizeSel = el('rhc-tf-size');
-    if (sizeSel) {
-      TIRE_SIZES.forEach(function(size) {
-        var opt = document.createElement('option');
-        opt.value = size;
-        opt.textContent = size;
-        sizeSel.appendChild(opt);
-      });
-    }
+    buildSizeDropdown('rhc-tf-size');
     onTfField('rhc-tf-size',        'change');
     onTfField('rhc-tf-width',       'change');
     onTfField('rhc-tf-rimw');
@@ -1642,14 +1566,6 @@
     // Clearance tab
     onField('rhc-cl-gap',   'cl');
     onField('rhc-cl-width', 'cl');
-
-    // Width finder tab
-    onField('rhc-wf-style',        'wf', 'change');
-    onField('rhc-wf-ridingstyle',  'wf', 'change');
-    onField('rhc-wf-rider',      'wf');
-    onField('rhc-wf-bike',       'wf');
-    onField('rhc-wf-rider-unit', 'wf', 'change');
-    onField('rhc-wf-bike-unit',  'wf', 'change');
 
     // Apply the locale-guessed unit, but only to tabs actually on this page —
     // the two shortcodes render different subsets.

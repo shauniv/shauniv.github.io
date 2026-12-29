@@ -40,6 +40,7 @@ const MAX_PSI = 'Max Pressure TUBES (psi)';
 const MAX_PSI_TL = 'Max Pressure TUBELESS (psi)';
 const LINK = 'Product Link';
 const TUBE_LINK = 'TPU Tube Link';
+const PHOTO = 'Photo Link';
 
 const CASINGS = ['Extralight', 'Standard', 'Endurance', 'Endurance Plus'];
 const TREADS = ['Smooth All-Road', 'Semi-Slick', 'Dual-Purpose Knobby'];
@@ -168,6 +169,11 @@ for (let i = 1; i < rows.length; i++) {
   const maxPsiTubeless = maxOf(MAX_PSI_TL);
   const link = url(r, rowNum, LINK);
   const tubeLink = url(r, rowNum, TUBE_LINK);
+  const photo = url(r, rowNum, PHOTO);
+  // The likely slip is pasting the product page instead of the picture on it.
+  if (photo && !/\.(jpe?g|png|webp|gif|avif)(\?|$)/i.test(photo)) {
+    warnings.push(`row ${rowNum}: ${PHOTO} for ${model} doesn't look like an image address -- ${photo}`);
+  }
 
   tires.push({
     size,
@@ -185,6 +191,7 @@ for (let i = 1; i < rows.length; i++) {
     maxPsiTubeless,
     link,
     tubeLink,
+    photo,
     rowNum,
   });
 }
@@ -265,7 +272,9 @@ const body = tires.map((t) =>
 ` +
   `      link:${q(t.link)},
 ` +
-  `      tubeLink:${q(t.tubeLink)} },`
+  `      tubeLink:${q(t.tubeLink)},
+` +
+  `      photo:${q(t.photo)} },`
 ).join('\n').replace(/[ \t]+$/gm, '');   // padding can leave line-end spaces
 
 const sizes = [...new Set(tires.map((t) => t.size))];
@@ -304,9 +313,9 @@ if (live.length !== tires.length) {
 warnings.forEach((warn) => console.log(`warn  ${warn}`));
 // Not a warning: blanks are allowed. A count, so a half-filled column is visible.
 for (const [name, key, only] of [[MAX_PSI, 'maxPsi'], [MAX_PSI_TL, 'maxPsiTubeless', 'tubeless'],
-                                  [LINK, 'link'], [TUBE_LINK, 'tubeLink']]) {
+                                  [LINK, 'link'], [TUBE_LINK, 'tubeLink'], [PHOTO, 'photo']]) {
   // The tubeless maximum only matters for tires that can be run tubeless.
   const blank = live.filter((t) => (!only || t[only]) && !t[key]).length;
-  if (blank) console.log(`blank ${name}: ${blank} tire(s) in production -- no ${key === 'link' || key === 'tubeLink' ? 'link' : 'limit'} for them`);
+  if (blank) console.log(`blank ${name}: ${blank} tire(s) in production -- no ${key.startsWith('maxPsi') ? 'limit' : key === 'photo' ? 'photo' : 'link'} for them`);
 }
 console.log(`wrote TIRE_CATALOG into tire-pressure-calculator.js`);

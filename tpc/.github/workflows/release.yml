@@ -14,6 +14,24 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      # Refuse to publish unless the tag names a release version that the plugin
+      # itself declares, in both places. main carries a -dev version between
+      # releases, so a tag pushed from main by mistake stops here, before any
+      # Release exists for live sites to be offered.
+      - name: Check the tag matches a release version
+        run: |
+          TAG="${GITHUB_REF_NAME#v}"
+          HEADER=$(sed -n 's/^ \* Version: *//p' tire-pressure-calculator.php)
+          CONST=$(sed -n "s/.*'RHC_TPC_VERSION', *'\([^']*\)'.*/\1/p" tire-pressure-calculator.php)
+          echo "tag=$TAG header=$HEADER constant=$CONST"
+          if [ "$HEADER" != "$TAG" ] || [ "$CONST" != "$TAG" ]; then
+            echo "::error::Tag v$TAG does not match the plugin version (header $HEADER, constant $CONST)."
+            exit 1
+          fi
+          case "$TAG" in
+            *[!0-9.]*) echo "::error::$TAG is not a release version (digits and dots only)."; exit 1 ;;
+          esac
+
       - name: Install Composer dependencies
         run: composer install --no-dev --optimize-autoloader
 

@@ -6,7 +6,7 @@ intended for its own page:
 | Shortcode | Tabs |
 | --- | --- |
 | `[tire_pressure_calculator]` | Simple · Pro |
-| `[tire_finder]` | Tire Finder · How Wide Should I Run? · Will It Fit? |
+| `[tire_finder]` | Tire Finder · Will It Fit? |
 
 ## Project structure
 
@@ -84,36 +84,50 @@ Three columns feed the rider-facing name, all verbatim from the sheet:
 
 Pressure is still calculated from the derived width, never from these strings.
 
-Four optional columns (Oct 2026) — a blank cell means "no limit" / "no link" for that tire:
+Five optional columns (Oct–Dec 2026) — a blank cell means "no limit" / "no link" /
+  "no photo" for that tire:
 
 - **Max Pressure TUBES (psi)** and **Max Pressure TUBELESS (psi)** (picked by the rider's
   tube choice) drive `tireFinderPressure()`: over the max → soft pressure;
   over 80% of it (`TF_ENDURANCE_SHARE`) → Endurance casing; still over → no pressure,
   "select a wider tire" message.
-  On a hookless rim (or "Don't know") the maximum is the lower of that and the ETRTO
+  For tubeless on a hookless rim (or "Don't know") the maximum is the lower of that and the ETRTO
   hookless limit for the tire's **printed** width (`HOOKLESS_BANDS`, `tirePrintedWidth()`),
-  the same table the Pro calculator uses.
+  the same table the Pro calculator uses. Inner tubes lift the hookless limit in both
+  calculators — Rene Herse has tested and confirmed it (Jan, 28 Dec 2026).
 - **Product Link** makes the tire name a link; **TPU Tube Link** feeds the tube line
   shown to riders on tubes. Tubeless riders get the sealant line, whose link is a
   constant in the JS because it is the same for every tire.
+- **Photo Link** is the address of an image, shown at the top of the result card and linked
+  to the product page. The generator warns if it doesn't look like an image address.
 
-A tire's measured width is built up in this order, and only the first step is optional:
+A tire's measured width is built up in this order:
 
 ```
 baseline
-  + max(0, rim width − design rim) × 0.3     rim field blank ⇒ this term is zero
+  + max(0, rim width − design rim) × 0.3     rim field blank ⇒ 23 mm
   × 1.03  if Extralight
   × 1.01  if tubeless
 ```
 
+The measured width is for display and pressure only. Tires are **chosen** on their baseline
+alone, so neither rim width nor casing can tip a rider into a different tire or tread.
+
+## Defaults and wheel size
+
+A blank bike weight means 22 lb (`DEFAULT_BIKE_LB`, all three calculators) and a blank rim
+width means 23 mm (`DEFAULT_RIM_MM`). `wheelSizePsi()` lowers pressure 0.5 psi per 3" of
+wheel diameter with 700C / 29" as zero, so 26" is +0.5 and 32" is −0.5. It applies to the Pro
+tab and the Tire Finder; the Simple tab deliberately doesn't ask for a wheel size. A new
+wheel size in the spreadsheet needs a diameter in `WHEEL_DIAMETER_IN`.
+
 ## Result-card browsing
 
 The Tire Finder's Go wider / Go narrower buttons walk `state.tf.ladder`, every tire in the
-chosen wheel size ordered by measured width. `state.tf.browse` holds the tire the rider
+chosen wheel size with the recommended tire's tread, ordered by baseline width. `state.tf.browse` holds the tire the rider
 stepped to; it overrides the recommendation until any input changes, which is why the tab's
-fields are wired through `onTfField()` rather than `onField()`. Stepping can land on a tire
-of the same width but a different tread — that is deliberate, it is how a rider sees the
-casing and tread alternatives rather than only a different number.
+fields are wired through `onTfField()` rather than `onField()`.
+The tread is held while browsing at Jan's request (20 Aug).
 
 ## Standalone preview pages
 
@@ -126,17 +140,40 @@ and for sending to Jan and his partners. Regenerate them after any template chan
 
 To install on a test site without releasing: **Actions → Build test package → Run workflow**,
 then download the run's artifact, `tire-pressure-calculator-test-<commit>.zip` — that is the
-plugin ZIP itself, uploaded to WordPress as it is. No tag, no release,
+plugin ZIP itself, uploaded to WordPress as it is. Pick the branch in the Run workflow
+dropdown: `main` for the next release, `release/1.0` to try a production fix. No tag, no release,
 so live sites are never offered it. Artifacts expire after 30 days.
+
+## Branches
+
+| Branch | Holds | Version |
+| --- | --- | --- |
+| `main` | the next release, under test | `1.1.0-dev` |
+| `release/1.0` | what is live, for fixes to production | `1.0.x` |
+
+`release/1.0` was cut from `v1.0.6`. A production fix is made there and released from
+there, then merged or cherry-picked into `main` so the next release keeps it.
+
+`main` carries a `-dev` version between releases, for two reasons. The release workflow
+refuses it (see below), so a stray tag on `main` publishes nothing. And WordPress ranks
+`1.1.0-dev` above every `1.0.x`, so a test site running a dev build is never offered a
+production fix as an "update" that would overwrite it; it is offered `1.1.0` when that ships.
+
+Launching `main` means dropping `-dev` (to `1.1.0`), tagging, and pushing the tag; then
+bump `main` to the next `-dev` and, if fixes to that release are expected, cut
+`release/1.1` from the tag.
 
 ## Releasing a new version
 
 **Never build or upload the ZIP manually.** The GitHub Actions workflow handles it — it runs `composer install`, packages the ZIP with the `vendor/` folder included, and attaches it to the release. Skipping this produces a broken plugin that fails to activate.
 
-The correct process:
+The correct process, on whichever branch is being released:
 
 1. Update the version number in `tire-pressure-calculator.php` (two places: the header comment and the `RHC_TPC_VERSION` constant).
 2. Commit and push the version bump.
 3. Tag the commit and push the tag — the workflow fires automatically.
 
-In practice, just say: **"Bump the version to X.X.X, tag it, and push the tag to trigger the release workflow."**
+The workflow's first step checks that the tag equals both version strings and is a plain
+release number (digits and dots). Anything else fails before a Release is created.
+
+In practice, just say: **"Bump the version on release/1.0 to 1.0.X, tag it, and push the tag to trigger the release workflow."**
