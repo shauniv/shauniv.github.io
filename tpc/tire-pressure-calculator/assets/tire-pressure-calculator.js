@@ -39,7 +39,7 @@
       maxPsi:100, maxPsiTubeless:null,
       link:'https://www.renehersecycles.com/shop/components/tires/narrower-45mm-tires/26x125-elk-pass/',
       tubeLink:'https://www.renehersecycles.com/shop/components/tires/26-inch/rene-herse-tpu-tubes-650b-26inch/',
-      photo:'' },
+      photo:'https://www.renehersecycles.com/wp-content/uploads/2025/12/Rene-Herse_Elk_Pass_0462_1200RECT.jpg' },
     { size:'26"',        model:'Naches Pass',      nominal:'1.8"',  nominal2:'42 mm',
       designRim:20, baseline:41,
       tread:'Smooth All-Road',     casings:['Extralight','Standard','Endurance'],
@@ -47,7 +47,7 @@
       maxPsi:75, maxPsiTubeless:60,
       link:'https://www.renehersecycles.com/shop/components/tires/narrower-45mm-tires/26x18-naches-pass/',
       tubeLink:'https://www.renehersecycles.com/shop/components/tires/26-inch/rene-herse-tpu-tubes-650b-26inch/',
-      photo:'' },
+      photo:'https://www.renehersecycles.com/wp-content/uploads/2016/09/rene-herse_4475_sq_s_wm070620-600x600.jpg' },
     { size:'26"',        model:'Rat Trap Pass',    nominal:'2.3"',  nominal2:'54 mm',
       designRim:20, baseline:52,
       tread:'Smooth All-Road',     casings:['Extralight','Standard','Endurance'],
@@ -55,7 +55,7 @@
       maxPsi:55, maxPsiTubeless:55,
       link:'https://www.renehersecycles.com/shop/components/tires/wider-45mm-tires/26x23-rat-trap-pass/',
       tubeLink:'https://www.renehersecycles.com/shop/components/tires/26-inch/rene-herse-tpu-tubes-650b-26inch/',
-      photo:'' },
+      photo:'https://www.renehersecycles.com/wp-content/uploads/2015/08/RH_3893_sq091819-600x600.jpg' },
     { size:'26"',        model:'Humptulips Ridge', nominal:'2.3"',  nominal2:'54 mm',
       designRim:20, baseline:52,
       tread:'Dual-Purpose Knobby', casings:['Extralight','Standard','Endurance','Endurance Plus'],
@@ -63,7 +63,7 @@
       maxPsi:55, maxPsiTubeless:55,
       link:'https://www.renehersecycles.com/shop/components/tires/wider-45mm-tires/26-x-2-3-humptulips-ridge-tc-tire/',
       tubeLink:'https://www.renehersecycles.com/shop/components/tires/26-inch/rene-herse-tpu-tubes-650b-26inch/',
-      photo:'' },
+      photo:'https://www.renehersecycles.com/wp-content/uploads/2020/12/Humptulips_tan_no_spoke_1079-600x600.jpg' },
     { size:'650B',       model:'Loup Loup Pass',   nominal:'38 mm', nominal2:'',
       designRim:20, baseline:37,
       tread:'Smooth All-Road',     casings:['Extralight'],
@@ -71,7 +71,7 @@
       maxPsi:75, maxPsiTubeless:null,
       link:'https://www.renehersecycles.com/shop/components/tires/650b/650bx38-loup-loup-pass/',
       tubeLink:'https://www.renehersecycles.com/shop/components/tires/26-inch/rene-herse-tpu-tubes-650b-26inch/',
-      photo:'' },
+      photo:'https://www.renehersecycles.com/wp-content/uploads/2015/05/Loup_Loup_Pass_LX_3406_s-600x600.jpg' },
     { size:'650B',       model:'Babyshoe Pass',    nominal:'42 mm', nominal2:'',
       designRim:20, baseline:40,
       tread:'Smooth All-Road',     casings:['Extralight','Standard','Endurance'],
@@ -79,7 +79,7 @@
       maxPsi:60, maxPsiTubeless:60,
       link:'https://www.renehersecycles.com/shop/components/tires/650b/650bx42-babyshoe-pass/',
       tubeLink:'https://www.renehersecycles.com/shop/components/tires/26-inch/rene-herse-tpu-tubes-650b-26inch/',
-      photo:'' },
+      photo:'https://www.renehersecycles.com/wp-content/uploads/2015/05/Babyshoe_Pass_SX_3399_s-600x600.jpg' },
     { size:'650B',       model:'Switchback Hill',  nominal:'48 mm', nominal2:'',
       designRim:20, baseline:50,
       tread:'Smooth All-Road',     casings:['Extralight','Standard','Endurance'],
@@ -87,7 +87,7 @@
       maxPsi:55, maxPsiTubeless:55,
       link:'https://www.renehersecycles.com/shop/components/tires/wider-45mm-tires/650bx48-switchback-hill/',
       tubeLink:'https://www.renehersecycles.com/shop/components/tires/26-inch/rene-herse-tpu-tubes-650b-26inch/',
-      photo:'' },
+      photo:'https://www.renehersecycles.com/wp-content/uploads/2015/08/rene-herse_0464_sq_sq010620-600x600.jpg' },
     { size:'650B',       model:'Pumpkin Ridge',    nominal:'42 mm', nominal2:'',
       designRim:20, baseline:40,
       tread:'Dual-Purpose Knobby', casings:['Extralight','Standard','Endurance'],
@@ -95,7 +95,7 @@
       maxPsi:60, maxPsiTubeless:60,
       link:'https://www.renehersecycles.com/shop/components/tires/narrower-45mm-tires/650bx42-pumpkin-ridge/',
       tubeLink:'https://www.renehersecycles.com/shop/components/tires/26-inch/rene-herse-tpu-tubes-650b-26inch/',
-      photo:'' },
+      photo:'https://www.renehersecycles.com/wp-content/uploads/2017/07/RH_Pumpkin_Extralight_0459_1000x1000-600x600.jpg' },
     { size:'650B',       model:'Juniper Ridge',    nominal:'48 mm', nominal2:'',
       designRim:20, baseline:49,
       tread:'Dual-Purpose Knobby', casings:['Extralight','Standard','Endurance','Endurance Plus'],
@@ -103,7 +103,7 @@
       maxPsi:55, maxPsiTubeless:55,
       link:'https://www.renehersecycles.com/shop/components/tires/wider-45mm-tires/650bx48-juniper-ridge-tc/',
       tubeLink:'https://www.renehersecycles.com/shop/components/tires/26-inch/rene-herse-tpu-tubes-650b-26inch/',
-      photo:'' },
+      photo:'https://www.renehersecycles.com/wp-content/uploads/2019/03/Juniper_1580-600x600.jpg' },
     { size:'650B',       model:'Umtanum Ridge',    nominal:'2.3"',  nominal2:'54 mm',
       designRim:21, baseline:53,
       tread:'Dual-Purpose Knobby', casings:['Extralight','Standard','Endurance','Endurance Plus'],
@@ -111,7 +111,7 @@
       maxPsi:55, maxPsiTubeless:55,
       link:'https://www.renehersecycles.com/shop/components/tires/650b/650b-x-55-umtanum-ridge-tc-tire/',
       tubeLink:'https://www.renehersecycles.com/shop/components/tires/26-inch/rene-herse-tpu-tubes-650b-26inch/',
-      photo:'' },
+      photo:'https://www.renehersecycles.com/wp-content/uploads/2016/09/RH650x55_Umtanum_tan_1846.jpg' },
     { size:'700C / 29"', model:'Cayuse Pass',      nominal:'26 mm', nominal2:'',
       designRim:20, baseline:25.5,
       tread:'Smooth All-Road',     casings:['Extralight','Standard'],
@@ -119,7 +119,7 @@
       maxPsi:105, maxPsiTubeless:null,
       link:'https://www.renehersecycles.com/shop/components/tires/narrower-45mm-tires/700cx26-cayuse-pass/',
       tubeLink:'https://www.renehersecycles.com/shop/components/tires/700c/700c-tpu-tubes-metal-valves/',
-      photo:'' },
+      photo:'https://www.renehersecycles.com/wp-content/uploads/2015/05/RH_3895_sq091819-600x600.jpg' },
     { size:'700C / 29"', model:'Chinook Pass',     nominal:'28 mm', nominal2:'',
       designRim:20, baseline:28,
       tread:'Smooth All-Road',     casings:['Extralight','Standard'],
@@ -127,7 +127,7 @@
       maxPsi:105, maxPsiTubeless:null,
       link:'https://www.renehersecycles.com/shop/components/tires/narrower-45mm-tires/700cx28-chinook-pass/',
       tubeLink:'https://www.renehersecycles.com/shop/components/tires/700c/700c-tpu-tubes-metal-valves/',
-      photo:'' },
+      photo:'https://www.renehersecycles.com/wp-content/uploads/2015/05/Chinook_1578-600x600.jpg' },
     { size:'700C / 29"', model:'Stampede Pass',    nominal:'32 mm', nominal2:'',
       designRim:20, baseline:31,
       tread:'Smooth All-Road',     casings:['Extralight','Standard'],
@@ -135,7 +135,7 @@
       maxPsi:90, maxPsiTubeless:null,
       link:'https://www.renehersecycles.com/shop/components/tires/narrower-45mm-tires/700cx32-stampede-pass/',
       tubeLink:'https://www.renehersecycles.com/shop/components/tires/700c/700c-tpu-tubes-metal-valves/',
-      photo:'' },
+      photo:'https://www.renehersecycles.com/wp-content/uploads/2015/05/Stampede_1582-600x600.jpg' },
     { size:'700C / 29"', model:'Orondo Grade',     nominal:'31 mm', nominal2:'',
       designRim:20, baseline:31,
       tread:'Smooth All-Road',     casings:['Extralight','Standard','Endurance'],
@@ -143,7 +143,7 @@
       maxPsi:90, maxPsiTubeless:90,
       link:'https://www.renehersecycles.com/shop/components/tires/narrower-45mm-tires/700c-x-31-orondo-grade-tc-tire/',
       tubeLink:'https://www.renehersecycles.com/shop/components/tires/700c/700c-tpu-tubes-metal-valves/',
-      photo:'' },
+      photo:'https://www.renehersecycles.com/wp-content/uploads/2024/02/700x31_Orondo_std_00560-600x600.jpg' },
     { size:'700C / 29"', model:'Bon Jon Pass',     nominal:'35 mm', nominal2:'',
       designRim:20, baseline:35,
       tread:'Smooth All-Road',     casings:['Extralight','Standard','Endurance'],
@@ -151,7 +151,7 @@
       maxPsi:90, maxPsiTubeless:60,
       link:'https://www.renehersecycles.com/shop/components/tires/narrower-45mm-tires/700cx35-bon-jon-pass/',
       tubeLink:'https://www.renehersecycles.com/shop/components/tires/700c/700c-tpu-tubes-metal-valves/',
-      photo:'' },
+      photo:'https://www.renehersecycles.com/wp-content/uploads/2015/08/Bon-Jon_1584-600x600.jpg' },
     { size:'700C / 29"', model:'Barlow Pass',      nominal:'38 mm', nominal2:'',
       designRim:20, baseline:38,
       tread:'Smooth All-Road',     casings:['Extralight','Standard','Endurance'],
@@ -159,7 +159,7 @@
       maxPsi:75, maxPsiTubeless:60,
       link:'https://www.renehersecycles.com/shop/components/tires/narrower-45mm-tires/700cx38-barlow-pass/',
       tubeLink:'https://www.renehersecycles.com/shop/components/tires/700c/700c-tpu-tubes-metal-valves/',
-      photo:'' },
+      photo:'https://www.renehersecycles.com/wp-content/uploads/2015/05/Barlow_Pass_LX_3396_s-600x600.jpg' },
     { size:'700C / 29"', model:'Snoqualmie Pass',  nominal:'44 mm', nominal2:'',
       designRim:20, baseline:42,
       tread:'Smooth All-Road',     casings:['Extralight','Standard','Endurance','Endurance Plus'],
@@ -167,7 +167,7 @@
       maxPsi:75, maxPsiTubeless:60,
       link:'https://www.renehersecycles.com/shop/components/tires/narrower-45mm-tires/700cx44-snoqualmie-pass/',
       tubeLink:'https://www.renehersecycles.com/shop/components/tires/700c/700c-tpu-tubes-metal-valves/',
-      photo:'' },
+      photo:'https://www.renehersecycles.com/wp-content/uploads/2016/09/Snoqualmie_1581.jpg' },
     { size:'700C / 29"', model:'Hatcher Pass',     nominal:'48 mm', nominal2:'',
       designRim:21, baseline:47,
       tread:'Smooth All-Road',     casings:['Extralight','Standard','Endurance','Endurance Plus'],
@@ -175,7 +175,7 @@
       maxPsi:55, maxPsiTubeless:55,
       link:'https://www.renehersecycles.com/shop/components/tires/wider-45mm-tires/700c-x-48-hatcher-pass-tc-tire/',
       tubeLink:'https://www.renehersecycles.com/shop/components/tires/700c/700c-tpu-tubes-metal-valves/',
-      photo:'' },
+      photo:'https://www.renehersecycles.com/wp-content/uploads/2016/09/RH700x48AR_Hatcher_0840_800-600x600.jpg' },
     { size:'700C / 29"', model:'Antelope Hill',    nominal:'55 mm', nominal2:'29" x 2.2"',
       designRim:20, baseline:54,
       tread:'Smooth All-Road',     casings:['Extralight','Standard','Endurance','Endurance Plus'],
@@ -183,7 +183,7 @@
       maxPsi:55, maxPsiTubeless:55,
       link:'https://www.renehersecycles.com/shop/components/tires/wider-45mm-tires/700cx55-antelope-hill-tc/',
       tubeLink:'https://www.renehersecycles.com/shop/components/tires/700c/700c-tpu-tubes-metal-valves/',
-      photo:'' },
+      photo:'https://www.renehersecycles.com/wp-content/uploads/2018/06/Antelope-Hill_1587.jpg' },
     { size:'700C / 29"', model:'Steilacoom',       nominal:'38 mm', nominal2:'',
       designRim:20, baseline:36,
       tread:'Dual-Purpose Knobby', casings:['Extralight','Standard','Endurance'],
@@ -191,7 +191,7 @@
       maxPsi:75, maxPsiTubeless:60,
       link:'https://www.renehersecycles.com/shop/components/tires/narrower-45mm-tires/700cx38-steilacoom/',
       tubeLink:'https://www.renehersecycles.com/shop/components/tires/700c/700c-tpu-tubes-metal-valves/',
-      photo:'' },
+      photo:'https://www.renehersecycles.com/wp-content/uploads/2017/07/RH_Steilacoom_LX_1573_1000x1000-600x601.jpg' },
     { size:'700C / 29"', model:'Hurricane Ridge',  nominal:'42 mm', nominal2:'',
       designRim:20, baseline:42,
       tread:'Dual-Purpose Knobby', casings:['Extralight','Standard','Endurance','Endurance Plus'],
@@ -207,7 +207,7 @@
       maxPsi:75, maxPsiTubeless:60,
       link:'https://www.renehersecycles.com/shop/components/tires/narrower-45mm-tires/700c-x-44-manastash-ridge-tc-tire/',
       tubeLink:'https://www.renehersecycles.com/shop/components/tires/700c/700c-tpu-tubes-metal-valves/',
-      photo:'' },
+      photo:'https://www.renehersecycles.com/wp-content/uploads/2023/02/RH_700x44CX_Std_03977-600x600.jpg' },
     { size:'700C / 29"', model:'Oracle Ridge',     nominal:'48 mm', nominal2:'',
       designRim:21, baseline:47,
       tread:'Dual-Purpose Knobby', casings:['Extralight','Standard','Endurance','Endurance Plus'],
@@ -215,7 +215,7 @@
       maxPsi:55, maxPsiTubeless:55,
       link:'https://www.renehersecycles.com/shop/components/tires/wider-45mm-tires/700c-x-48-mm-oracle-ridge-tc/',
       tubeLink:'https://www.renehersecycles.com/shop/components/tires/700c/700c-tpu-tubes-metal-valves/',
-      photo:'' },
+      photo:'https://www.renehersecycles.com/wp-content/uploads/2020/08/Rene-Herse_0064_s_10012020-600x600.jpg' },
     { size:'700C / 29"', model:'Fleecer Ridge',    nominal:'55 mm', nominal2:'29" x 2.2"',
       designRim:21, baseline:56,
       tread:'Dual-Purpose Knobby', casings:['Extralight','Standard','Endurance','Endurance Plus'],
@@ -223,7 +223,7 @@
       maxPsi:55, maxPsiTubeless:55,
       link:'https://www.renehersecycles.com/shop/components/tires/wider-45mm-tires/700c-x-55-fleecer-ridge/',
       tubeLink:'https://www.renehersecycles.com/shop/components/tires/700c/700c-tpu-tubes-metal-valves/',
-      photo:'' },
+      photo:'https://www.renehersecycles.com/wp-content/uploads/2020/05/rene-herse_4443_sq_s_wm070620.jpg' },
     { size:'700C / 29"', model:'Corkscrew Climb',  nominal:'44 mm', nominal2:'',
       designRim:20, baseline:43,
       tread:'Semi-Slick',          casings:['Extralight','Standard','Endurance','Endurance Plus'],
@@ -231,7 +231,7 @@
       maxPsi:60, maxPsiTubeless:60,
       link:'https://www.renehersecycles.com/shop/components/tires/narrower-45mm-tires/700c-x-44-corkscrew-climb-tc-semi-slick/',
       tubeLink:'https://www.renehersecycles.com/shop/components/tires/700c/700c-tpu-tubes-metal-valves/',
-      photo:'' },
+      photo:'https://www.renehersecycles.com/wp-content/uploads/2024/12/SQ_Rene-Herse_Corkscrew_End_00399.jpg' },
     { size:'700C / 29"', model:'Poteau Mountain',  nominal:'48 mm', nominal2:'',
       designRim:21, baseline:47,
       tread:'Semi-Slick',          casings:['Extralight','Standard','Endurance','Endurance Plus'],
@@ -239,7 +239,7 @@
       maxPsi:55, maxPsiTubeless:55,
       link:'https://www.renehersecycles.com/shop/components/tires/wider-45mm-tires/700c-x-48-poteau-mountain-tc-semi-slick/',
       tubeLink:'https://www.renehersecycles.com/shop/components/tires/700c/700c-tpu-tubes-metal-valves/',
-      photo:'' },
+      photo:'https://www.renehersecycles.com/wp-content/uploads/2026/05/Poteau_Mtn_Xlight_64275_1000-600x600.jpg' },
     { size:'32"',        model:'Indiana Pass',     nominal:'55 mm', nominal2:'32" x 2.2"',
       designRim:25, baseline:56,
       tread:'Semi-Slick',          casings:['Extralight','Standard','Endurance','Endurance Plus'],
@@ -247,7 +247,7 @@
       maxPsi:51, maxPsiTubeless:51,
       link:'https://www.renehersecycles.com/shop/components/tires/wider-45mm-tires/32x22-indiana-pass-tc-semi-slick/',
       tubeLink:'https://www.renehersecycles.com/shop/components/tires/tubes/rene-herse-tpu-tube-32-inch/',
-      photo:'' },
+      photo:'https://www.renehersecycles.com/wp-content/uploads/2026/10/Indiana_Pass_Prototype_800.jpg' },
   ];
   // ── END GENERATED CATALOG ────────────────────────────────────────────
 
@@ -317,11 +317,13 @@
   }
 
   // Q27: width still leads, but a tire carrying the tread the rider asked for
-  // beats a marginally closer width. Jan set the band at 2.5 mm (20 Aug). Inside
-  // it the two tires are closer together than individual tires of the same model
+  // beats a marginally closer width. The band is 3 mm, by catalog width or
+  // printed width, whichever is nearer (Jan, 29 Dec): Steilacoom is sold as a 38
+  // but measures 36, and a rider asking for a 39 mm knobby should get it. Inside
+  // the band the two tires are closer together than individual tires of the same model
   // vary, so the tread is the more meaningful signal; outside it they really are
   // different sizes and the width the rider typed should win.
-  var TF_TREAD_TOLERANCE = 2.5;
+  var TF_TREAD_TOLERANCE = 3;
 
   // ETRTO maximum for tubeless tires on hookless rims, by the width printed on
   // the tire (Jan, Q38). It does not apply with inner tubes: Rene Herse has
@@ -1038,6 +1040,7 @@
         casingSubstituted: resolved.substituted,
         actualW: actualW,
         widthDiff: Math.abs(tire.baseline - requestedW),
+        nearDiff: tireNearDiff(tire, requestedW),
         treadMatch: tire.tread === wantTread,
         treadRank: prefs.indexOf(tire.tread),
         // Q26: Orondo Grade is the tubeless build of Stampede Pass, so a rider on
@@ -1059,7 +1062,7 @@
     var prefs = tireFinderTreadPrefs(wantTread);
     for (var i = 0; i < prefs.length; i++) {
       var onTread = cands.filter(function(c) {
-        return c.tire.tread === prefs[i] && c.widthDiff <= TF_TREAD_TOLERANCE;
+        return c.tire.tread === prefs[i] && c.nearDiff <= TF_TREAD_TOLERANCE;
       });
       if (onTread.length) { field = onTread; break; }
     }
@@ -1068,7 +1071,9 @@
     field.forEach(function(cand) {
       if (!best) { best = cand; return; }
       // Rounded to 0.1 mm so a rounding artefact can't outrank a tie-break.
-      var dw = Math.round((cand.widthDiff - best.widthDiff) * 10) / 10;
+      // Nearest by catalog or printed width, then by catalog width alone.
+      var dw = Math.round((cand.nearDiff - best.nearDiff) * 10) / 10 ||
+               Math.round((cand.widthDiff - best.widthDiff) * 10) / 10;
       if (dw < 0) { best = cand; return; }
       if (dw > 0) return;
       if (cand.treadRank !== best.treadRank) { if (cand.treadRank < best.treadRank) best = cand; return; }
@@ -1140,6 +1145,15 @@
     var m  = mm.exec(tire.nominal) || mm.exec(tire.nominal2);
     if (m) return parseFloat(m[1]);
     return parseFloat(tire.nominal) * 25.4;
+  }
+
+  // How far a tire is from the width asked for, by catalog width or printed
+  // width, whichever is nearer. Rounded to 0.1 mm so a rounding artefact can't
+  // push a tire over a threshold.
+  function tireNearDiff(tire, requestedW) {
+    var diff = Math.min(Math.abs(tire.baseline - requestedW),
+                        Math.abs(tirePrintedWidth(tire) - requestedW));
+    return Math.round(diff * 10) / 10;
   }
 
   // Tire name, linked to its product page when the spreadsheet has one.
@@ -1302,8 +1316,7 @@
     // Judged on the tire itself, by catalog width or printed size, whichever is
     // nearer: asking for a 48 and getting the 48 is not a size that moved, however
     // wide it measures on this rider's rim.
-    var sizeMoved = Math.min(Math.abs(pick.tire.baseline - requestedW),
-                             Math.abs(tirePrintedWidth(pick.tire) - requestedW));
+    var sizeMoved = tireNearDiff(pick.tire, requestedW);
     if (!state.tf.browse && sizeMoved >= TF_WIDTH_NOTE_THRESHOLD) {
       notes.push('Closest size available — you asked for ' + requestedW + ' mm and the nearest ' +
                  sizePrefix(size) + ' Rene Herse tire measures ' + Math.round(pick.actualW) + ' mm.');

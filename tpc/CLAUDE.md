@@ -110,8 +110,10 @@ baseline
   × 1.01  if tubeless
 ```
 
-The measured width is for display and pressure only. Tires are **chosen** on their baseline
-alone, so neither rim width nor casing can tip a rider into a different tire or tread.
+The measured width is for display and pressure only. Tires are **chosen** on their baseline or
+printed width, whichever is nearer to the request (`tireNearDiff()`), so neither rim width nor
+casing can tip a rider into a different tire or tread. The rider's tread wins if a tire with it
+is within 3 mm on that measure (`TF_TREAD_TOLERANCE`; Jan, 29 Dec 2026).
 
 ## Defaults and wheel size
 
